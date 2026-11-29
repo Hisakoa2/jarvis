@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1795962806767,
+ "heartbeat": 1795966116276,
  "check": {
-  "at": 1795962806767,
+  "at": 1795966116276,
   "ok": false,
   "why": "no live price"
  },
