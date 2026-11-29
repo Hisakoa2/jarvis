@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1795992600071,
+ "heartbeat": 1795995918037,
  "check": {
-  "at": 1795992600071,
+  "at": 1795995918037,
   "ok": false,
-  "why": "no live price"
+  "why": "setup score 0 (needs 6 outside London/New York hours) · learning: being pickier (+1) because of trading with the 1H bias"
  },
  "days": {
   "2026-11-12": {
