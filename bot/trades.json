@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796065612711,
+ "heartbeat": 1796068924128,
  "check": {
-  "at": 1796065612711,
+  "at": 1796068924128,
   "ok": false,
-  "why": "setup score -2 (needs 6 outside London/New York hours) · learning: being pickier (+1) because of New York afternoon"
+  "why": "bias is neutral, so there is no edge"
  },
  "days": {
   "2026-11-12": {
