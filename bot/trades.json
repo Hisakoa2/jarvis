@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796072236001,
+ "heartbeat": 1796075588862,
  "check": {
-  "at": 1796072236001,
+  "at": 1796075588862,
   "ok": false,
-  "why": "bias is neutral, so there is no edge"
+  "why": "outside the trading window (6:15 PM to 4 PM New York)"
  },
  "days": {
   "2026-11-12": {
