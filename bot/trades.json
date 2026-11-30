@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796043849791,
+ "heartbeat": 1796047166915,
  "check": {
-  "at": 1796043849791,
+  "at": 1796047166915,
   "ok": false,
   "why": "setup score 0 (needs 5) · learning: being pickier (+1) because of trading with the 1H bias"
  },
