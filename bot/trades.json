@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796115999294,
+ "heartbeat": 1796119308802,
  "check": {
-  "at": 1796115999294,
+  "at": 1796119308802,
   "ok": false,
-  "why": "setup score -1 (needs 5) · learning: being pickier (+1) because of trading with the 1H bias"
+  "why": "setup score 0 (needs 5) · learning: being pickier (+1) because of trading with the 1H bias"
  },
  "days": {
   "2026-11-12": {
