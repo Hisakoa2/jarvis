@@ -1,11 +1,12 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796107844973,
+ "heartbeat": 1796108447922,
  "check": {
-  "at": 1796107844973,
+  "at": 1796108447922,
   "ok": false,
-  "why": "setup score -2 (needs 6 outside London/New York hours) · learning: being pickier (+1) because of trading with the 1H bias"
+  "why": "could not reach OANDA",
+  "err": "Insufficient authorization to perform request. — check the API key, and that Practice/Live matches the account"
  },
  "days": {
   "2026-11-12": {
