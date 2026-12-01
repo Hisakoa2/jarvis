@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796155494555,
+ "heartbeat": 1796158809142,
  "check": {
-  "at": 1796155494555,
+  "at": 1796158809142,
   "ok": false,
-  "why": "setup score 2 (needs 6 outside London/New York hours) · learning: being pickier (+1) because of New York afternoon"
+  "why": "outside the trading window (6:15 PM to 4 PM New York)"
  },
  "days": {
   "2026-11-12": {
