@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796151551027,
+ "heartbeat": 1796151853980,
  "check": {
-  "at": 1796151551027,
+  "at": 1796151853980,
   "ok": false,
   "why": "setup score 3 (needs 6 outside London/New York hours) · learning: being pickier (+1) because of New York afternoon"
  },
@@ -247,6 +247,22 @@
     "entry": 3599.46,
     "sl": 3625.27,
     "tp": 3542.11
+   },
+   {
+    "day": "2026-12-01",
+    "at": 1796151853980,
+    "dir": -1,
+    "tags": [
+     "bias_with",
+     "h4_agree",
+     "d_agree",
+     "room_tight",
+     "sess:ny_pm",
+     "dir:sell"
+    ],
+    "entry": 3611.28,
+    "sl": 3633.38,
+    "tp": 3562.06
    }
   ],
   "log": [
