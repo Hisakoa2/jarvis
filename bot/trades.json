@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796142514375,
+ "heartbeat": 1796144621744,
  "check": {
-  "at": 1796142514375,
+  "at": 1796144621744,
   "ok": false,
-  "why": "setup score -1 (needs 5) · learning: being pickier (+1) because of trading with the 1H bias"
+  "why": "setup score 2 (needs 6 outside London/New York hours) · learning: being pickier (+1) because of New York afternoon"
  },
  "days": {
   "2026-11-12": {
@@ -216,7 +216,23 @@
     "at": 1795638289420
    }
   },
-  "shadows": [],
+  "shadows": [
+   {
+    "day": "2026-12-01",
+    "at": 1796144621744,
+    "dir": -1,
+    "tags": [
+     "bias_with",
+     "d_agree",
+     "room_tight",
+     "sess:ny_pm",
+     "dir:sell"
+    ],
+    "entry": 3611.63,
+    "sl": 3633.58,
+    "tp": 3562.14
+   }
+  ],
   "log": [
    {
     "at": 1795609912487,
