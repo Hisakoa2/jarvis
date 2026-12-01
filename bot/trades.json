@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796151853980,
+ "heartbeat": 1796155190775,
  "check": {
-  "at": 1796151853980,
+  "at": 1796155190775,
   "ok": false,
   "why": "setup score 3 (needs 6 outside London/New York hours) · learning: being pickier (+1) because of New York afternoon"
  },
