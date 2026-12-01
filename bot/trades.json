@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796158809142,
+ "heartbeat": 1796161824678,
  "check": {
-  "at": 1796158809142,
+  "at": 1796161824678,
   "ok": false,
   "why": "outside the trading window (6:15 PM to 4 PM New York)"
  },
@@ -216,72 +216,7 @@
     "at": 1795638289420
    }
   },
-  "shadows": [
-   {
-    "day": "2026-12-01",
-    "at": 1796144621744,
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "d_agree",
-     "room_tight",
-     "sess:ny_pm",
-     "dir:sell"
-    ],
-    "entry": 3611.63,
-    "sl": 3633.58,
-    "tp": 3562.14
-   },
-   {
-    "day": "2026-12-01",
-    "at": 1796148236529,
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "sess:ny_pm",
-     "dir:sell"
-    ],
-    "entry": 3599.46,
-    "sl": 3625.27,
-    "tp": 3542.11
-   },
-   {
-    "day": "2026-12-01",
-    "at": 1796151853980,
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "sess:ny_pm",
-     "dir:sell"
-    ],
-    "entry": 3611.28,
-    "sl": 3633.38,
-    "tp": 3562.06
-   },
-   {
-    "day": "2026-12-01",
-    "at": 1796155494555,
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "timing_bad",
-     "sess:ny_pm",
-     "dir:sell"
-    ],
-    "entry": 3617.71,
-    "sl": 3636.34,
-    "tp": 3571.99
-   }
-  ],
+  "shadows": [],
   "log": [
    {
     "at": 1795609912487,
