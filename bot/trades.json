@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796250771255,
+ "heartbeat": 1796254083502,
  "check": {
-  "at": 1796250771255,
+  "at": 1796254083502,
   "ok": false,
-  "why": "no live price"
+  "why": "setup score 0 · learning: blocked: Asia hours has won only 8 of 35 practice trades"
  },
  "days": {
   "2026-11-12": {
