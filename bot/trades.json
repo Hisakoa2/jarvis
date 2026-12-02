@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796173896280,
+ "heartbeat": 1796174198206,
  "check": {
-  "at": 1796173896280,
+  "at": 1796174198206,
   "ok": false,
   "why": "setup score 3 (needs 6 outside London/New York hours) · learning: being pickier (+1) because of trading with the 1H bias"
  },
@@ -248,6 +248,22 @@
     "entry": 3597.17,
     "sl": 3614.58,
     "tp": 3561.83
+   },
+   {
+    "day": "2026-12-02",
+    "at": 1796174198206,
+    "dir": -1,
+    "tags": [
+     "bias_with",
+     "h4_agree",
+     "d_agree",
+     "room_tight",
+     "sess:asia",
+     "dir:sell"
+    ],
+    "entry": 3578.72,
+    "sl": 3594.62,
+    "tp": 3541.85
    }
   ],
   "log": [
