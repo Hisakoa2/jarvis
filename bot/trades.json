@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796184128617,
+ "heartbeat": 1796184430710,
  "check": {
-  "at": 1796184128617,
+  "at": 1796184430710,
   "ok": false,
-  "why": "setup score 3 (needs 6 outside London/New York hours) · learning: being pickier (+1) because of trading with the 1H bias"
+  "why": "setup score 3 (needs 7 outside London/New York hours) · learning: being pickier (+2) because of trading with the 1H bias"
  },
  "days": {
   "2026-11-12": {
@@ -120,52 +120,52 @@
   "v": 1,
   "tags": {
    "bias_with": {
-    "w": 1.035,
-    "l": 5.148,
+    "w": 0.876,
+    "l": 5.317,
     "sw": 17,
-    "sl": 30,
+    "sl": 32,
     "streak": -1,
-    "at": 1796184128617
+    "at": 1796184430710
    },
    "h4_agree": {
-    "w": 1.035,
-    "l": 5.148,
+    "w": 0.876,
+    "l": 5.317,
     "sw": 17,
-    "sl": 30,
+    "sl": 32,
     "streak": -1,
-    "at": 1796184128617
+    "at": 1796184430710
    },
    "d_agree": {
-    "w": 1.035,
-    "l": 5.148,
+    "w": 0.876,
+    "l": 5.317,
     "sw": 17,
-    "sl": 30,
+    "sl": 32,
     "streak": -1,
-    "at": 1796184128617
+    "at": 1796184430710
    },
    "room_tight": {
-    "w": 1.06,
-    "l": 5.065,
+    "w": 0.897,
+    "l": 5.247,
     "sw": 17,
-    "sl": 30,
+    "sl": 32,
     "streak": 0,
-    "at": 1796184128617
+    "at": 1796184430710
    },
    "sess:asia": {
-    "w": 1.213,
-    "l": 4.378,
+    "w": 1.027,
+    "l": 4.666,
     "sw": 8,
-    "sl": 19,
+    "sl": 21,
     "streak": 0,
-    "at": 1796184128617
+    "at": 1796184430710
    },
    "dir:sell": {
-    "w": 1.035,
-    "l": 5.148,
+    "w": 0.876,
+    "l": 5.317,
     "sw": 17,
-    "sl": 30,
+    "sl": 32,
     "streak": -1,
-    "at": 1796184128617
+    "at": 1796184430710
    },
    "flip_against": {
     "w": 0.687,
@@ -251,38 +251,6 @@
    },
    {
     "day": "2026-12-02",
-    "at": 1796174198206,
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "sess:asia",
-     "dir:sell"
-    ],
-    "entry": 3578.72,
-    "sl": 3594.62,
-    "tp": 3541.85
-   },
-   {
-    "day": "2026-12-02",
-    "at": 1796177808906,
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "sess:asia",
-     "dir:sell"
-    ],
-    "entry": 3578.22,
-    "sl": 3594.59,
-    "tp": 3541.84
-   },
-   {
-    "day": "2026-12-02",
     "at": 1796184128617,
     "dir": -1,
     "tags": [
@@ -310,7 +278,7 @@
   ],
   "seen": {
    "real": 1,
-   "shadow": 47
+   "shadow": 49
   }
  }
 }
