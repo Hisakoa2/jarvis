@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796313780392,
+ "heartbeat": 1796317097691,
  "check": {
-  "at": 1796313780392,
+  "at": 1796317097691,
   "ok": false,
   "why": "setup score -1 · learning: blocked: late entries (range mostly used) has won only 1 of 9 practice trades"
  },
