@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796333674417,
+ "heartbeat": 1796336984730,
  "check": {
-  "at": 1796333674417,
+  "at": 1796336984730,
   "ok": false,
-  "why": "outside the trading window (6:15 PM to 4 PM New York)"
+  "why": "no live price"
  },
  "days": {
   "2026-11-12": {
