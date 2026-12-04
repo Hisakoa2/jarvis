@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796360378298,
+ "heartbeat": 1796363687636,
  "check": {
-  "at": 1796360378298,
+  "at": 1796363687636,
   "ok": false,
-  "why": "setup score 1 · learning: blocked: Asia hours has won only 8 of 35 practice trades"
+  "why": "setup score 0 · learning: blocked: late entries (range mostly used) has won only 1 of 9 practice trades"
  },
  "days": {
   "2026-11-12": {
