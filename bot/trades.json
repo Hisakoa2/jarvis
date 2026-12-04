@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796390245536,
+ "heartbeat": 1796393561326,
  "check": {
-  "at": 1796390245536,
+  "at": 1796393561326,
   "ok": false,
-  "why": "high-impact news is too close"
+  "why": "setup score -1 · learning: blocked: a flip pending against us has won only 2 of 9 practice trades"
  },
  "days": {
   "2026-11-12": {
