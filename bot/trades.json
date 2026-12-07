@@ -1,12 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796686234248,
+ "heartbeat": 1796686547535,
  "check": {
-  "at": 1796686234248,
+  "at": 1796686547535,
   "ok": false,
-  "why": "could not reach OANDA",
-  "err": "HTTP 504"
+  "why": "setup score 1 · learning: blocked: Asia hours has won only 8 of 35 practice trades"
  },
  "days": {
   "2026-11-12": {
