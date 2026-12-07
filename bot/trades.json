@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796605595218,
+ "heartbeat": 1796608911776,
  "check": {
-  "at": 1796605595218,
+  "at": 1796608911776,
   "ok": false,
   "why": "setup score 1 · learning: blocked: Asia hours has won only 8 of 35 practice trades"
  },
