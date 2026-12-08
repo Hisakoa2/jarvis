@@ -1,12 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796712818528,
+ "heartbeat": 1796713443119,
  "check": {
-  "at": 1796712818528,
+  "at": 1796713443119,
   "ok": false,
-  "why": "could not reach OANDA",
-  "err": "HTTP 504"
+  "why": "setup score 0 · learning: blocked: a flip pending against us has won only 2 of 9 practice trades"
  },
  "days": {
   "2026-11-12": {
