@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796754357871,
+ "heartbeat": 1796757686036,
  "check": {
-  "at": 1796754357871,
+  "at": 1796757686036,
   "ok": false,
   "why": "setup score 1 (needs 7 outside London/New York hours) · learning: being pickier (+2) because of trading with the 1H bias"
  },
