@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796740460575,
+ "heartbeat": 1796740764821,
  "check": {
-  "at": 1796740460575,
+  "at": 1796740764821,
   "ok": false,
-  "why": "setup score 1 (needs 5) · learning: being pickier (+1) because of trading with the 1H bias"
+  "why": "setup score 1 (needs 6) · learning: being pickier (+2) because of trading with the 1H bias"
  },
  "days": {
   "2026-11-12": {
@@ -120,12 +120,12 @@
   "v": 1,
   "tags": {
    "bias_with": {
-    "w": 0.414,
-    "l": 5.809,
+    "w": 0.351,
+    "l": 5.876,
     "sw": 17,
-    "sl": 41,
+    "sl": 43,
     "streak": -1,
-    "at": 1796740460575
+    "at": 1796740764821
    },
    "h4_agree": {
     "w": 0.45,
@@ -136,12 +136,12 @@
     "at": 1796217597563
    },
    "d_agree": {
-    "w": 0.414,
-    "l": 5.809,
+    "w": 0.351,
+    "l": 5.876,
     "sw": 17,
-    "sl": 41,
+    "sl": 43,
     "streak": -1,
-    "at": 1796740460575
+    "at": 1796740764821
    },
    "room_tight": {
     "w": 0.46,
@@ -160,12 +160,12 @@
     "at": 1796200411773
    },
    "dir:sell": {
-    "w": 0.414,
-    "l": 5.809,
+    "w": 0.351,
+    "l": 5.876,
     "sw": 17,
-    "sl": 41,
+    "sl": 43,
     "streak": -1,
-    "at": 1796740460575
+    "at": 1796740764821
    },
    "flip_against": {
     "w": 0.632,
@@ -176,12 +176,12 @@
     "at": 1796217597563
    },
    "sess:london": {
-    "w": 2.271,
-    "l": 2.167,
+    "w": 1.922,
+    "l": 2.794,
     "sw": 7,
-    "sl": 5,
+    "sl": 7,
     "streak": -1,
-    "at": 1796217597563
+    "at": 1796740764821
    },
    "sess:ny_am": {
     "w": 0.747,
@@ -193,11 +193,11 @@
    },
    "room_some": {
     "w": 0,
-    "l": 1.42,
+    "l": 2.162,
     "sw": 0,
-    "sl": 1,
+    "sl": 3,
     "streak": -1,
-    "at": 1796740460575
+    "at": 1796740764821
    },
    "late": {
     "w": 0.257,
@@ -217,47 +217,14 @@
    },
    "h4_against": {
     "w": 0,
-    "l": 0.5,
+    "l": 1.383,
     "sw": 0,
-    "sl": 1,
+    "sl": 3,
     "streak": 0,
-    "at": 1796740460575
+    "at": 1796740764821
    }
   },
-  "shadows": [
-   {
-    "day": "2026-12-08",
-    "at": 1796724064229,
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_against",
-     "d_agree",
-     "room_some",
-     "sess:london",
-     "dir:sell"
-    ],
-    "entry": 3779.04,
-    "sl": 3794.5,
-    "tp": 3741.8
-   },
-   {
-    "day": "2026-12-08",
-    "at": 1796730175179,
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_against",
-     "d_agree",
-     "room_some",
-     "sess:london",
-     "dir:sell"
-    ],
-    "entry": 3779.43,
-    "sl": 3794.36,
-    "tp": 3749.17
-   }
-  ],
+  "shadows": [],
   "log": [
    {
     "at": 1795609912487,
@@ -270,7 +237,7 @@
   ],
   "seen": {
    "real": 1,
-   "shadow": 58
+   "shadow": 60
   }
  }
 }
