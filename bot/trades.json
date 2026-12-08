@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796741068332,
+ "heartbeat": 1796744389658,
  "check": {
-  "at": 1796741068332,
+  "at": 1796744389658,
   "ok": false,
-  "why": "setup score 2 (needs 6) · learning: being pickier (+2) because of trading with the 1H bias"
+  "why": "setup score 0 · learning: blocked: a flip pending against us has won only 2 of 9 practice trades"
  },
  "days": {
   "2026-11-12": {
