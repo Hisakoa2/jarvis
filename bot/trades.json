@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796773365692,
+ "heartbeat": 1796774134804,
  "check": {
-  "at": 1796773365692,
+  "at": 1796774134804,
   "ok": false,
-  "why": "setup score 1 · learning: blocked: Asia hours has won only 8 of 35 practice trades"
+  "why": "no VWAP setup on this candle; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
  "days": {
   "2026-11-12": {
@@ -238,6 +238,77 @@
   "seen": {
    "real": 1,
    "shadow": 60
-  }
+  },
+  "strats": {
+   "break1": {
+    "n": 8,
+    "s": 0.76,
+    "w": 0,
+    "l": 0,
+    "rw": 0,
+    "rl": 0,
+    "at": 0
+   },
+   "fade3": {
+    "n": 8,
+    "s": -0.424,
+    "w": 0,
+    "l": 0,
+    "rw": 0,
+    "rl": 0,
+    "at": 0
+   },
+   "pull": {
+    "n": 8,
+    "s": -0.304,
+    "w": 0,
+    "l": 0,
+    "rw": 0,
+    "rl": 0,
+    "at": 0
+   },
+   "fade2": {
+    "n": 8,
+    "s": -1.488,
+    "w": 0,
+    "l": 0,
+    "rw": 0,
+    "rl": 0,
+    "at": 0
+   },
+   "classic": {
+    "n": 8,
+    "s": 0,
+    "w": 0,
+    "l": 0,
+    "rw": 0,
+    "rl": 0,
+    "at": 0
+   },
+   "lastcall": {
+    "n": 8,
+    "s": -0.4,
+    "w": 0,
+    "l": 0,
+    "rw": 0,
+    "rl": 0,
+    "at": 0
+   }
+  },
+  "combos": {},
+  "curve": [
+   {
+    "day": "2026-12-09",
+    "s": {
+     "break1": 0.069,
+     "fade3": -0.039,
+     "pull": -0.028,
+     "fade2": -0.135,
+     "classic": 0,
+     "lastcall": -0.036
+    }
+   }
+  ],
+  "acted": {}
  }
 }
