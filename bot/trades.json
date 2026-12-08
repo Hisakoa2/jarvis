@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796723449700,
+ "heartbeat": 1796724064229,
  "check": {
-  "at": 1796723449700,
+  "at": 1796724064229,
   "ok": false,
-  "why": "setup score 0 · learning: blocked: a flip pending against us has won only 2 of 9 practice trades"
+  "why": "setup score 2 (needs 5) · learning: being pickier (+1) because of trading with the 1H bias"
  },
  "days": {
   "2026-11-12": {
@@ -216,7 +216,24 @@
     "at": 1795638289420
    }
   },
-  "shadows": [],
+  "shadows": [
+   {
+    "day": "2026-12-08",
+    "at": 1796724064229,
+    "dir": -1,
+    "tags": [
+     "bias_with",
+     "h4_against",
+     "d_agree",
+     "room_some",
+     "sess:london",
+     "dir:sell"
+    ],
+    "entry": 3779.04,
+    "sl": 3794.5,
+    "tp": 3741.8
+   }
+  ],
   "log": [
    {
     "at": 1795609912487,
