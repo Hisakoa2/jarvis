@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796713443119,
+ "heartbeat": 1796716766133,
  "check": {
-  "at": 1796713443119,
+  "at": 1796716766133,
   "ok": false,
   "why": "setup score 0 · learning: blocked: a flip pending against us has won only 2 of 9 practice trades"
  },
