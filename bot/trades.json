@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796764334214,
+ "heartbeat": 1796766748091,
  "check": {
-  "at": 1796764334214,
+  "at": 1796766748091,
   "ok": false,
   "why": "outside the trading window (6:15 PM to 4 PM New York)"
  },
@@ -224,24 +224,7 @@
     "at": 1796740764821
    }
   },
-  "shadows": [
-   {
-    "day": "2026-12-08",
-    "at": 1796741068332,
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_against",
-     "d_agree",
-     "room_some",
-     "sess:ny_am",
-     "dir:sell"
-    ],
-    "entry": 3779.24,
-    "sl": 3794.28,
-    "tp": 3749.14
-   }
-  ],
+  "shadows": [],
   "log": [
    {
     "at": 1795609912487,
