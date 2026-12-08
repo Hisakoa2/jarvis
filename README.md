@@ -30,6 +30,20 @@ Keep Face ID or a passcode on your phone, because an OANDA key can also place tr
 
 ---
 
+## v24: the VWAP playbook (a trade every trading day)
+
+This replaces the old "only trade the strongest setup, otherwise sit out" rule, which went 6 trading days (Nov 26 to Dec 2) without a trade.
+
+- **VWAP** uses Koa's TradingView settings: anchored at the 6 PM New York open, hlc3, SD bands 1/2/3, 15-minute candles (`public/vwap.js`).
+- **Strategies:** band-1 breakout (a 15m candle closes beyond band 1, trade with it, stop past VWAP, 1:2, London/NY hours), band-3 reversal, band-2 reversal, VWAP pullback with the trend, and the old bias + score rules ("classic").
+- **Every signal from every strategy is practice traded**, so each one builds a record in R (1R = the stop). Newer results count more.
+- **The real trade** goes to the #1 strategy. The band-1 breakout starts as #1, and another strategy only takes over once its record beats it by 0.5R a trade. If #1 hasn't fired by 1:30 PM NY, the next signal from any strategy is taken. At 2:30 PM there's a last-call trade on the VWAP side. No new trades after 4 PM; the 4:50 PM close stays.
+- **Learning from mistakes:** results move the ranking; a strategy that keeps losing in one session (for example Asia) is skipped there; loss reviews explain it in VWAP terms ("fake breakout", "trend day, price walked the band"). Old tag learning can make the classic setup pickier but never blocks the day's trade.
+- **The backtest** (OANDA gold 15m, Dec 2024 to Dec 2026, spread included, a replay of this exact code): a trade on 512 of 514 trading days, 40% winners, about +0.09R a trade on average. The first year was close to flat (+0.02R) and the second year was better (+0.16R). That's a small edge and not a proven one. Band-3 reversals on their own lost money (−0.05R), and switching strategies quickly on short streaks lost money too, which is why the switch needs a big gap.
+- Test: `node tools/learn-test.js` (21 checks, playbook included).
+
+---
+
 ## Talking to JARVIS
 There are no exact commands to memorise. JARVIS has a big catalog of phrasings, so you can just talk. It answers **out loud and on screen**.
 

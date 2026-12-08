@@ -13,11 +13,11 @@
 const Learn = (() => {
   const DECAY = 0.92;          // each new result on a tag shrinks the old ones by 8%
   const W = { real: 1, shadow: 0.5 };
-  const MAX_SHADOWS = 40;      // practice trades being watched at once
-  const SHADOW_GAP = 60 * 60e3; // at most one practice trade per direction per hour
+  const MAX_SHADOWS = 80;      // practice trades being watched at once (v24: every VWAP strategy practice-trades too)
+  const SHADOW_GAP = 60 * 60e3; // at most one practice trade per strategy + direction per hour
 
   const fresh = () => ({ v: 1, tags: {}, shadows: [], log: [], seen: { real: 0, shadow: 0 } });
-  const ensure = (L) => (L && L.v === 1 ? L : fresh());
+  const ensure = (L) => { const x = L && L.v === 1 ? L : fresh(); if (typeof Playbook !== 'undefined') Playbook.ensure(x); return x; };
 
   const NAMES = {
     bias_with: 'trading with the 1H bias', flip_with: 'a flip building our way', flip_against: 'a flip pending against us',
@@ -85,17 +85,18 @@ const Learn = (() => {
     const avg = n ? sum / n : 0;
     let extra = Math.round(-avg * 3);              // average edge −0.33 → +1 needed, +0.33 → −1
     if (streakHit) extra += 1;                      // 3 straight real losses on a pattern = big nudge
+    if (block) extra += 2;                          // v24: a proven-bad pattern makes it much pickier, but never stops the day's trade
     extra = Math.max(-1, Math.min(3, extra));       // never lower the bar by more than 1
     let why = '';
-    if (block) why = `blocked: ${block.why}`;
+    if (block) why = `much pickier: ${block.why}`;
     else if (extra > 0) why = `being pickier (+${extra}) because of ${name((streakHit || worst).t)}`;
     else if (extra < 0) why = `a bit more confident (−1) thanks to ${name(best.t)}`;
-    return { extra, block: !!block, why, avg: Math.round(avg * 100) / 100 };
+    return { extra, block: false, why, avg: Math.round(avg * 100) / 100 };
   }
 
   // ---- practice trades ----
   function addShadow(L, s) {
-    const recent = L.shadows.find((x) => x.dir === s.dir && s.at - x.at < SHADOW_GAP);
+    const recent = L.shadows.find((x) => x.dir === s.dir && (x.strat || 'classic') === (s.strat || 'classic') && s.at - x.at < SHADOW_GAP);
     if (recent || !(Math.abs(s.entry - s.sl) > 0)) return false;
     L.shadows.push(s);
     while (L.shadows.length > MAX_SHADOWS) L.shadows.shift();
@@ -105,20 +106,25 @@ const Learn = (() => {
   function resolveShadows(L, candles, now, endOf) {
     const done = [];
     for (const s of L.shadows) {
-      let res = null;
+      let res = null, last = null;
       for (const c of candles) {
         if (c.t + 300e3 <= s.at) continue;
         if (c.t >= endOf(s.day)) { res = 'expired'; break; }
+        last = s.dir > 0 ? c.bc : c.ac;
         if (s.dir > 0) { if (c.bl <= s.sl) res = 'loss'; else if (c.bh >= s.tp) res = 'win'; }
         else { if (c.ah >= s.sl) res = 'loss'; else if (c.al <= s.tp) res = 'win'; }
         if (res) break;
       }
       if (!res && now >= endOf(s.day)) res = 'expired';
-      if (res) done.push([s, res]);
+      if (res) done.push([s, res, last]);
     }
-    for (const [s, res] of done) {
+    for (const [s, res, last] of done) {
       L.shadows.splice(L.shadows.indexOf(s), 1);
-      if (res !== 'expired') record(L, s.tags, res === 'win', 'shadow', now);
+      const risk = Math.abs(s.entry - s.sl) || 1;
+      // v24: the trade's result in R — a target hit is +tp/risk, a stop is −1, a 4:50 PM close is wherever price was
+      const R = res === 'win' ? Math.abs(s.tp - s.entry) / risk : res === 'loss' ? -1 : last != null ? ((last - s.entry) * s.dir) / risk : null;
+      if (s.strat && R != null && typeof Playbook !== 'undefined') Playbook.learn(L, s.strat, s.sess || 'asia', R, 'shadow', now);
+      if (res !== 'expired' && s.tags && s.tags.length) record(L, s.tags, res === 'win', 'shadow', now);
     }
     return done.length;
   }
@@ -128,11 +134,12 @@ const Learn = (() => {
     const R = Math.abs(t.entry - t.sl) || 1, tags = t.tags || [];
     const bestR = t.best == null ? null : ((t.best - t.entry) * t.dir) / R;
     const toTp = Math.abs(t.tp - t.entry) / R;
-    const r = [];
-    if (t.reason === 'tp') {
+    const r = t.strat && typeof Playbook !== 'undefined' ? Playbook.lesson(t, bestR) : [];
+    if (t.reason === 'tp' || t.result > 0) {
       if (tags.includes('d_agree') && tags.includes('h4_agree')) r.push('all timeframes lined up');
       if (tags.includes('room_big')) r.push('it had room to run');
       if (tags.some((x) => /sess:(london|ny_am)/.test(x))) r.push('traded in prime hours');
+      if (t.strat && r.length) return { win: true, reasons: r };
       return { win: true, reasons: r.length ? r : ['the setup played out'] };
     }
     if (tags.includes('d_against') || tags.includes('h4_against')) r.push('went against the bigger trend');
@@ -160,7 +167,7 @@ const Learn = (() => {
     L = ensure(L);
     const rows = Object.entries(L.tags).filter(([, s]) => s.w + s.l >= 1).map(([t, s]) => ({ t, name: name(t), e: edge(s), n: s.sw + s.sl, streak: s.streak }));
     rows.sort((a, b) => b.e - a.e);
-    return { good: rows.filter((r) => r.e > 0.15).slice(0, 3), bad: rows.filter((r) => r.e < -0.15).slice(-3).reverse(), seen: L.seen, watching: L.shadows.length, log: L.log.slice(-10) };
+    return { good: rows.filter((r) => r.e > 0.15).slice(0, 3), bad: rows.filter((r) => r.e < -0.15).slice(-3).reverse(), seen: L.seen, watching: L.shadows.length, log: L.log.slice(-10), strats: typeof Playbook !== 'undefined' ? Playbook.summary(L) : [], curve: L.curve || [] };
   }
 
   return { fresh, ensure, tagsFrom, record, adjust, addShadow, resolveShadows, review, lateCheck, summary, name, edge };

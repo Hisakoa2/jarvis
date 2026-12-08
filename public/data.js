@@ -264,5 +264,11 @@ const Data = (() => {
     const r = await oanda("candles", { granularity: gran, count, price: "B" });
     return (r.candles || []).filter((c) => c.bid).map((c) => ({ time: Math.floor(Date.parse(c.time) / 1000), open: +c.bid.o, high: +c.bid.h, low: +c.bid.l, close: +c.bid.c }));
   }
-  return { bars, candlesSince, snapshot, mode, loadCreds, saveCreds, clearCreds, testCreds, detectServer, resetCache: () => { candleCache = null; } };
+  // v24: 15-minute bid/ask candles with tick volume, for the VWAP playbook
+  async function bars15(count = 300) {
+    if ((await mode()) === 'demo') return [];
+    const r = await oanda('candles', { granularity: 'M15', count, price: 'BA' });
+    return (r.candles || []).filter((c) => c.bid && c.ask).map((c) => ({ t: Date.parse(c.time), v: c.volume, complete: c.complete, bo: +c.bid.o, bh: +c.bid.h, bl: +c.bid.l, bc: +c.bid.c, ao: +c.ask.o, ah: +c.ask.h, al: +c.ask.l, ac: +c.ask.c }));
+  }
+  return { bars, bars15, candlesSince, snapshot, mode, loadCreds, saveCreds, clearCreds, testCreds, detectServer, resetCache: () => { candleCache = null; } };
 })();

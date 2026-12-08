@@ -44,7 +44,7 @@ const Life = (() => {
     return Math.max(1, Math.floor((+maxRisk > 0 ? +maxRisk : 250) / Math.max(risk, 0.5)));
   }
   // Called on every price update while the app is open.
-  // JARVIS only trades when botCheck() says the setup is valid — never just to fill the day.
+  // v24: JARVIS takes one trade EVERY trading day from the VWAP playbook (public/vwap.js).
   // When the cloud trader (GitHub, runs while your phone is off) is live, the cloud does the trading
   // and the app only mirrors it, so the same trade is never taken twice.
   let lastCheck = null;
@@ -61,17 +61,31 @@ const Life = (() => {
     }
     if (cloud.live) return;          // the cloud trader is running — it takes the trade
     if (open) return;
-    if (rec) return;                 // one trade a day — the strongest setup only
-    const slot = day;
-    const c = B().botCheck(ctx(), { learn: cloud.data && cloud.data.learn });
-    lastCheck = { at: now, ...c };
-    if (!c.ok) return;
-    const units = botUnits(c.risk, ctx().maxRisk);
-    const res = Paper.place({ side: c.dir, units, sl: c.sl, tp: c.tp, bid: g.price.bid, ask: g.price.ask, bot: true, note: c.why });
-    const pos = res.position || res.order;
-    st.bot.days[slot] = { id: pos.id, at: now, dir: c.dir, units, entry: pos.entry, sl: c.sl, tp: c.tp, rr: Math.round(c.rr * 100) / 100, why: c.why };
-    trimBot(); save();
+    if (rec) return;                 // one trade a day
+    if (typeof Playbook === 'undefined' || typeof Data === 'undefined' || !Data.bars15) return;
+    // v24: same VWAP playbook as the cloud trader — a trade every trading day. Checked once a minute.
+    if (botBusy || now - botAt < 60e3) return;
+    botBusy = true; botAt = now;
+    Data.bars15(300).then((bars) => {
+      if (st.bot.days[day] || Paper.positions().find((p) => p.bot)) return;
+      const L = (cloud.data && cloud.data.learn) || (st.bot.learn = st.bot.learn || Learn.ensure(null));
+      Playbook.ensure(L);
+      const price = { bid: g.price.bid, ask: g.price.ask };
+      const sigs = Playbook.signals(bars, price, Date.now());
+      const c = B().botCheck(ctx(), { learn: L });
+      if (c.ok) sigs.push({ strat: 'classic', dir: c.dir, entry: c.dir > 0 ? price.ask : price.bid, sl: c.sl, tp: c.tp, risk: c.risk, bar: 0, sess: Playbook.sessOf(now), why: c.why, tags: c.tags });
+      const d = Playbook.decide(L, sigs, Date.now(), { bars, price, newsClose: /high-impact news/.test(c.why || '') });
+      lastCheck = { at: Date.now(), ok: !!d.take, why: d.why };
+      if (!d.take) return;
+      const t = d.take, risk = Math.abs((t.dir > 0 ? price.ask : price.bid) - t.sl);
+      const units = botUnits(risk, ctx().maxRisk);
+      const res = Paper.place({ side: t.dir, units, sl: t.sl, tp: t.tp, bid: price.bid, ask: price.ask, bot: true, note: d.why });
+      const pos = res.position || res.order;
+      st.bot.days[day] = { id: pos.id, at: Date.now(), strat: t.strat, dir: t.dir, units, entry: pos.entry, sl: t.sl, tp: t.tp, rr: Math.round((Math.abs(t.tp - pos.entry) / risk) * 100) / 100, why: d.why };
+      trimBot(); save();
+    }).catch(() => {}).finally(() => { botBusy = false; });
   }
+  let botBusy = false, botAt = 0;
   function trimBot() { const ks = Object.keys(st.bot.days).sort(); while (ks.length > 120) delete st.bot.days[ks.shift()]; }
 
   // ---- cloud trader --------------------------------------------------------------------
@@ -154,19 +168,23 @@ const Life = (() => {
     const cl = cloud.data && cloud.data.check, chk = cloud.live && cl ? cl : lastCheck;
     const reason = chk && !chk.ok && chk.why ? ` Last check${chk.at ? ` (${clock(chk.at, k.tz)})` : ''}: ${chk.why}.` : '';
     const where = cloud.live ? ' My cloud copy is watching the market even when your phone is off.' : '';
-    if (k.market.state === 'weekend' || !k.market.open) return R(`Market's closed${k.t}, so no trade right now. When it reopens I look for one valid setup per trading day — from 6:15 PM to 4 PM New York.${where}`);
-    return R(`No trade yet today${k.t}. I only take a trade when it's actually valid — bias pointing one way, the setup score agreeing, no big news about to hit, and a target at least twice the stop (1:2). One trade a day, only the strongest setup, never more than $${Math.round(k.maxRisk || 250)} at risk. If nothing qualifies, I sit out. That's a win too.<span class="dim">${esc(reason)}${where}</span>`,
-      `No trade yet today${k.t}. I only get in when the setup is actually valid, and if nothing qualifies, I sit out.${reason}`);
+    if (k.market.state === 'weekend' || !k.market.open) return R(`Market's closed${k.t}, so no trade right now. When it reopens I take one trade every trading day, from 6:15 PM to 4 PM New York.${where}`);
+    return R(`No trade yet today${k.t}, but there will be one. I trade the VWAP playbook (6 PM anchor, bands 1 to 3, 15-minute chart): my #1 strategy takes its signal first, any strategy that fires after 1:30 PM New York counts, and at 2:30 PM I take a last-call trade on the VWAP side. Never more than $${Math.round(k.maxRisk || 250)} at risk.<span class="dim">${esc(reason)}${where}</span>`,
+      `No trade yet today${k.t}, but there will be one. My top VWAP strategy goes first, anything after 1:30 counts, and 2:30 is last call.${reason}`);
   }
   // v22: what the learning system has picked up (from the cloud trader's real + practice trades)
   function learnedH() {
     const L = cloud.data && cloud.data.learn;
     if (!L || typeof Learn === 'undefined') return { html: '', say: '' };
     const S = Learn.summary(L), li = (r) => `<li>${esc(r.name)}</li>`;
-    if (!S.good.length && !S.bad.length) return { html: `<span class="dim">Learning: ${S.seen.real || 0} real and ${S.seen.shadow || 0} practice trades so far, ${S.watching} being watched. Not enough yet to change how I trade.</span>`, say: '' };
+    // v24: the playbook ranking: which VWAP strategy gets the real trade, and each one's record
+    const fmtR = (x) => `${x >= 0 ? '+' : ''}${x.toFixed(2)}R`;
+    const pb = (S.strats || []).length ? `<div class="learned"><b>Playbook ranking</b> <span class="dim">(newer trades count more · 1R = one stop)</span><ol>${S.strats.map((r) => `<li>${esc(r.name)}: <span class="${r.score >= 0 ? 'up' : 'down'}">${fmtR(r.score)}</span> a trade <span class="dim">(${r.wins}W/${r.losses}L practice${r.realW + r.realL ? `, ${r.realW}W/${r.realL}L real` : ''})</span></li>`).join('')}</ol></div>` : '';
+    const pbSay = (S.strats || []).length ? ` Right now my best play is the ${S.strats[0].name}, averaging ${fmtR(S.strats[0].score).replace('R', ' R')} a trade.` : '';
+    if (!S.good.length && !S.bad.length) return pb ? { html: pb, say: pbSay } : { html: `<span class="dim">Learning: ${S.seen.real || 0} real and ${S.seen.shadow || 0} practice trades so far, ${S.watching} being watched. Not enough yet to change how I trade.</span>`, say: '' };
     return {
-      html: `<div class="learned"><b>What I've learned</b> <span class="dim">(${S.seen.real || 0} real · ${S.seen.shadow || 0} practice trades)</span>${S.good.length ? `<div class="up">Works:</div><ul>${S.good.map(li).join('')}</ul>` : ''}${S.bad.length ? `<div class="down">Avoiding:</div><ul>${S.bad.map(li).join('')}</ul>` : ''}</div>`,
-      say: `${S.good.length ? ` What's working: ${S.good.map((r) => r.name).join(', ')}.` : ''}${S.bad.length ? ` I'm being pickier with ${S.bad.map((r) => r.name).join(', ')}.` : ''}`,
+      html: pb + `<div class="learned"><b>What I've learned</b> <span class="dim">(${S.seen.real || 0} real · ${S.seen.shadow || 0} practice trades)</span>${S.good.length ? `<div class="up">Works:</div><ul>${S.good.map(li).join('')}</ul>` : ''}${S.bad.length ? `<div class="down">Avoiding:</div><ul>${S.bad.map(li).join('')}</ul>` : ''}</div>`,
+      say: pbSay + `${S.good.length ? ` What's working: ${S.good.map((r) => r.name).join(', ')}.` : ''}${S.bad.length ? ` I'm being pickier with ${S.bad.map((r) => r.name).join(', ')}.` : ''}`,
     };
   }
   function botStatsA(k) {

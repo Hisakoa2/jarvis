@@ -2,8 +2,10 @@
 //  JARVIS cloud trader — runs on GitHub every 5 minutes (one long run that restarts itself), even when your phone is off.
 //  It loads the SAME files the app uses (bias rules, levels, news, brain.botCheck), so it makes the
 //  same decisions JARVIS would make in the app:
-//    • at most one paper trade per trading day, only when the setup is valid (no forced trades)
-//    • entries 6:15 PM → 4 PM New York, target at least 1.5× the stop, the stop never moves
+//    • v24: ONE paper trade EVERY trading day from the VWAP playbook (public/vwap.js): the best-scoring
+//      strategy's signal first, any strategy after 1:30 PM, a last-call trade at 2:30 PM if nothing fired
+//    • every strategy is practice traded on every signal, so the scores (and the choice) keep learning
+//    • entries 6:15 PM → 4 PM New York, the stop never moves
 //    • closes its own trade at 4:50 PM New York
 //  It never touches your real OANDA account — it only READS prices with the key, and writes its
 //  paper trades to bot/trades.json on the "bot-data" branch. The app copies them into your paper P&L.
@@ -26,7 +28,7 @@ function writeState(s) { fs.mkdirSync(path.dirname(STATE), { recursive: true });
 (async () => {
   const prev = readState();
   // also save straight away when the price feed goes down or comes back, so the app can show it
-  const core = (s) => JSON.stringify({ e: s.enabled, d: s.days, l: s.learn && { t: s.learn.tags, n: s.learn.shadows.length }, down: !!(s.check && /^could not reach/.test(s.check.why || '')) }, (k, v) => (k === 'lastCheck' || k === 'worst' || k === 'best' ? undefined : v));
+  const core = (s) => JSON.stringify({ e: s.enabled, d: s.days, l: s.learn && { t: s.learn.tags, n: s.learn.shadows.length, s: s.learn.strats }, down: !!(s.check && /^could not reach/.test(s.check.why || '')) }, (k, v) => (k === 'lastCheck' || k === 'worst' || k === 'best' ? undefined : v));
   const prevCore = core(prev);
   const key = process.env.OANDA_API_KEY, account = process.env.OANDA_ACCOUNT_ID, env = process.env.OANDA_ENV || 'practice';
   if (!key || !account) {
@@ -43,8 +45,8 @@ function writeState(s) { fs.mkdirSync(path.dirname(STATE), { recursive: true });
     fetch: (url, opts) => fetch(/^https?:/.test(url) ? url : PAGES + url, opts),
   };
   vm.createContext(sb);
-  for (const f of ['sessions.js', 'bias-rules.js', 'data.js', 'news.js', 'lexicon.js', 'learn.js', 'brain.js']) vm.runInContext(fs.readFileSync(path.join(PUB, f), 'utf8'), sb, { filename: f });
-  const { Sessions, Data, News, Brain, Learn } = vm.runInContext('({ Sessions, Data, News, Brain, Learn })', sb);
+  for (const f of ['sessions.js', 'bias-rules.js', 'data.js', 'news.js', 'lexicon.js', 'vwap.js', 'learn.js', 'brain.js']) vm.runInContext(fs.readFileSync(path.join(PUB, f), 'utf8'), sb, { filename: f });
+  const { Sessions, Data, News, Brain, Learn, Playbook } = vm.runInContext('({ Sessions, Data, News, Brain, Learn, Playbook })', sb);
   const sessions = JSON.parse(fs.readFileSync(path.join(PUB, 'config', 'sessions.json'), 'utf8'));
 
   const now = Date.now();
@@ -96,6 +98,7 @@ function writeState(s) { fs.mkdirSync(path.dirname(STATE), { recursive: true });
       // v22: learn from it right away + write down why it won / lost
       const rv = Learn.review(t);
       t.lesson = { win: t.result > 0, reasons: rv.reasons, pending: !!rv.pending };
+      if (t.strat) Playbook.learn(L, t.strat, t.sess || Playbook.sessOf(t.openedAt), Playbook.rOf(t, t.exit), 'real', now);
       if (t.tags && t.tags.length && t.reason !== 'session_end') Learn.record(L, t.tags, t.result > 0, 'real', now);
       else if (t.tags && t.tags.length) Learn.record(L, t.tags, t.result > 0, 'shadow', now); // session-end close: counts half
       L.log.push({ at: now, day, win: t.result > 0, reasons: rv.reasons });
@@ -119,29 +122,41 @@ function writeState(s) { fs.mkdirSync(path.dirname(STATE), { recursive: true });
     if (n) console.log(`Practice trades settled: ${n} (watching ${L.shadows.length})`);
   }
 
-  // ---- 2. maybe take a trade — only if it's valid. ONE a day, and only a strong setup ----
+  // ---- 2. v24: the VWAP playbook — every signal is practice traded, and the day ALWAYS gets one real trade ----
   const day = tradeDay(now);
   const busy = Object.values(st.days).some((t) => t.status === 'open');
-  const slot = st.days[day] ? null : day, extra = 0;
+  const slot = st.days[day] ? null : day;
   const ctx = { tz: NY, title: '', sessions, projects: [], gold: () => g, riskPct: 1, news: News };
-  const c = Brain.botCheck(ctx, { extra, learn: L, shadow: true });
-  const canTrade = slot && !busy;
-  // practice trade whenever a decent setup shows up and JARVIS isn't taking it for real
-  if (c.shadow && !(canTrade && c.ok)) {
-    if (Learn.addShadow(L, { day, at: now, dir: c.dir, tags: c.tags, entry: Math.round(c.shadow.entry * 100) / 100, sl: Math.round(c.shadow.sl * 100) / 100, tp: Math.round(c.shadow.tp * 100) / 100 })) console.log(`Practice trade: ${c.dir > 0 ? 'BUY' : 'SELL'} @ ${c.shadow.entry.toFixed(2)} [${c.tags.join(', ')}]`);
+  const c = Brain.botCheck(ctx, { learn: L, shadow: true });
+  let bars = [];
+  try { bars = await Data.bars15(300); } catch (e) { console.log('No 15m candles:', e.message); }
+  const price = { bid: g.price.bid, ask: g.price.ask };
+  const sigs = bars.length ? Playbook.signals(bars, price, now) : [];
+  // the old bias + score rules stay in the playbook as one more strategy ("classic")
+  if (c.ok) sigs.push({ strat: 'classic', dir: c.dir, entry: c.dir > 0 ? price.ask : price.bid, sl: c.sl, tp: c.tp, risk: Math.abs((c.dir > 0 ? price.ask : price.bid) - c.sl), bar: Math.floor(now / 900e3) * 900e3, sess: Playbook.sessOf(now), why: c.why, tags: c.tags });
+  // practice trade every strategy that fired (once per 15m candle each)
+  const r2 = (n) => Math.round(n * 100) / 100;
+  for (const s of sigs) {
+    if (L.acted[s.strat] === s.bar) continue;
+    if (Learn.addShadow(L, { day, at: now, strat: s.strat, sess: s.sess, dir: s.dir, tags: s.tags || [], entry: r2(s.entry), sl: r2(s.sl), tp: r2(s.tp) })) { L.acted[s.strat] = s.bar; console.log(`Practice trade (${s.strat}): ${s.dir > 0 ? 'BUY' : 'SELL'} @ ${r2(s.entry)} SL ${r2(s.sl)} TP ${r2(s.tp)}`); }
   }
-  if (canTrade) {
-    st.check = { at: now, ok: c.ok, why: c.ok ? 'took the trade' : c.why };
-    if (c.ok) {
-      const entry = c.dir > 0 ? g.price.ask : g.price.bid;
-      const risk = Math.abs(entry - c.sl);
-      let tp = c.tp;
-      if (Math.abs(tp - entry) < risk * 2) tp = entry + c.dir * risk * 2; // at least 1:2 after the spread
-      const r2 = (n) => Math.round(n * 100) / 100;
-      st.days[slot] = { id: `${day}-${c.dir > 0 ? 'B' : 'S'}${slot === day ? '' : '2'}`, status: 'open', dir: c.dir, entry: r2(entry), sl: r2(c.sl), tp: r2(tp), risk: r2(risk), rr: r2(Math.abs(tp - entry) / risk), why: c.why, tags: c.tags, openedAt: now, lastCheck: now };
-      console.log(`Opened ${slot}: ${c.dir > 0 ? 'BUY' : 'SELL'} @ ${r2(entry)} SL ${r2(c.sl)} TP ${r2(tp)} — ${c.why}`);
-    } else console.log(`No trade: ${c.why}`);
+  // the old classic practice trade (looser score) still feeds the tag learning
+  if (c.shadow && !c.ok && L.acted.classic_shadow !== Math.floor(now / 3600e3)) {
+    if (Learn.addShadow(L, { day, at: now, strat: 'classic', sess: Playbook.sessOf(now), dir: c.dir, tags: c.tags, entry: r2(c.shadow.entry), sl: r2(c.shadow.sl), tp: r2(c.shadow.tp) })) L.acted.classic_shadow = Math.floor(now / 3600e3);
   }
+  if (slot && !busy && g.price.tradeable) {
+    const newsClose = /high-impact news/.test(c.why || '');
+    const d = Playbook.decide(L, sigs, now, { bars, price, newsClose });
+    st.check = { at: now, ok: !!d.take, why: d.take ? 'took the trade' : d.why };
+    if (d.take) {
+      const s = d.take, entry = s.dir > 0 ? price.ask : price.bid, risk = Math.abs(entry - s.sl);
+      st.days[slot] = { id: `${day}-${s.dir > 0 ? 'B' : 'S'}`, status: 'open', strat: s.strat, sess: s.sess, dir: s.dir, entry: r2(entry), sl: r2(s.sl), tp: r2(s.tp), risk: r2(risk), rr: r2(Math.abs(s.tp - entry) / risk), why: d.why, tags: s.tags || [], openedAt: now, lastCheck: now };
+      L.acted[s.strat] = s.bar;
+      L.shadows = L.shadows.filter((x) => !(x.at === now && x.strat === s.strat)); // it's a real trade now — don't count it twice
+      console.log(`Opened ${slot} (${s.strat}): ${s.dir > 0 ? 'BUY' : 'SELL'} @ ${r2(entry)} SL ${r2(s.sl)} TP ${r2(s.tp)} — ${d.why}`);
+    } else console.log(`No trade yet: ${d.why}`);
+  }
+  Playbook.snapshot(L, day);
 
   // keep the last 60 trading days
   const ks = Object.keys(st.days).sort(); while (ks.length > 60) delete st.days[ks.shift()];
