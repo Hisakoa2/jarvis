@@ -1,12 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796726223637,
+ "heartbeat": 1796726536814,
  "check": {
-  "at": 1796726223637,
+  "at": 1796726536814,
   "ok": false,
-  "why": "could not reach OANDA",
-  "err": "HTTP 504"
+  "why": "setup score 1 (needs 6) · learning: being pickier (+2) because of trading with the 1H bias"
  },
  "days": {
   "2026-11-12": {
