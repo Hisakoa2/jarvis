@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796778960913,
+ "heartbeat": 1796781378336,
  "check": {
-  "at": 1796778960913,
+  "at": 1796781378336,
   "ok": false,
-  "why": "VWAP pullback with the trend, band-2 reversal fired but aren't leading yet; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
+  "why": "no VWAP setup on this candle; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
  "days": {
   "2026-11-12": {
@@ -120,12 +120,12 @@
   "v": 1,
   "tags": {
    "bias_with": {
-    "w": 0.351,
-    "l": 5.876,
-    "sw": 17,
+    "w": 0.823,
+    "l": 5.406,
+    "sw": 18,
     "sl": 43,
     "streak": -1,
-    "at": 1796740764821
+    "at": 1796781378336
    },
    "h4_agree": {
     "w": 0.45,
@@ -136,12 +136,12 @@
     "at": 1796217597563
    },
    "d_agree": {
-    "w": 0.351,
-    "l": 5.876,
-    "sw": 17,
+    "w": 0.823,
+    "l": 5.406,
+    "sw": 18,
     "sl": 43,
     "streak": -1,
-    "at": 1796740764821
+    "at": 1796781378336
    },
    "room_tight": {
     "w": 0.46,
@@ -152,20 +152,20 @@
     "at": 1796217597563
    },
    "sess:asia": {
-    "w": 0.622,
-    "l": 5.29,
-    "sw": 8,
+    "w": 1.072,
+    "l": 4.867,
+    "sw": 9,
     "sl": 27,
     "streak": 0,
-    "at": 1796200411773
+    "at": 1796781378336
    },
    "dir:sell": {
-    "w": 0.351,
-    "l": 5.876,
-    "sw": 17,
+    "w": 0.823,
+    "l": 5.406,
+    "sw": 18,
     "sl": 43,
     "streak": -1,
-    "at": 1796740764821
+    "at": 1796781378336
    },
    "flip_against": {
     "w": 0.632,
@@ -192,12 +192,12 @@
     "at": 1796740460575
    },
    "room_some": {
-    "w": 0,
-    "l": 2.162,
-    "sw": 0,
+    "w": 0.5,
+    "l": 1.989,
+    "sw": 1,
     "sl": 3,
     "streak": -1,
-    "at": 1796740764821
+    "at": 1796781378336
    },
    "late": {
     "w": 0.257,
@@ -216,33 +216,15 @@
     "at": 1795638289420
    },
    "h4_against": {
-    "w": 0,
-    "l": 1.383,
-    "sw": 0,
+    "w": 0.5,
+    "l": 1.272,
+    "sw": 1,
     "sl": 3,
     "streak": 0,
-    "at": 1796740764821
+    "at": 1796781378336
    }
   },
   "shadows": [
-   {
-    "day": "2026-12-09",
-    "at": 1796777448434,
-    "strat": "classic",
-    "sess": "asia",
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_against",
-     "d_agree",
-     "room_some",
-     "sess:asia",
-     "dir:sell"
-    ],
-    "entry": 3768.89,
-    "sl": 3781.82,
-    "tp": 3741.5
-   },
    {
     "day": "2026-12-09",
     "at": 1796778960913,
@@ -278,7 +260,7 @@
   ],
   "seen": {
    "real": 1,
-   "shadow": 60
+   "shadow": 61
   },
   "strats": {
    "break1": {
@@ -318,13 +300,13 @@
     "at": 0
    },
    "classic": {
-    "n": 8,
-    "s": 0,
-    "w": 0,
+    "n": 8.84,
+    "s": 2.118,
+    "w": 1,
     "l": 0,
     "rw": 0,
     "rl": 0,
-    "at": 0
+    "at": 1796781378336
    },
    "lastcall": {
     "n": 8,
@@ -336,7 +318,12 @@
     "at": 0
    }
   },
-  "combos": {},
+  "combos": {
+   "classic|asia": {
+    "n": 1,
+    "s": 2.118
+   }
+  },
   "curve": [
    {
     "day": "2026-12-09",
@@ -345,7 +332,7 @@
      "fade3": -0.039,
      "pull": -0.028,
      "fade2": -0.135,
-     "classic": 0,
+     "classic": 0.179,
      "lastcall": -0.036
     }
    }
