@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796827864035,
+ "heartbeat": 1796828167443,
  "check": {
   "at": 1796803407792,
   "ok": true,
@@ -363,6 +363,24 @@
     "entry": 3797.61,
     "sl": 3761.22,
     "tp": 3870.39
+   },
+   {
+    "day": "2026-12-09",
+    "at": 1796828167443,
+    "strat": "classic",
+    "sess": "ny_am",
+    "dir": 1,
+    "tags": [
+     "bias_with",
+     "h4_agree",
+     "d_against",
+     "room_some",
+     "sess:ny_am",
+     "dir:buy"
+    ],
+    "entry": 3794.95,
+    "sl": 3781.44,
+    "tp": 3828.42
    }
   ],
   "log": [
@@ -483,7 +501,7 @@
    }
   ],
   "acted": {
-   "classic_shadow": 499111,
+   "classic_shadow": 499118,
    "fade2": 1796811300000,
    "pull": 1796805000000,
    "break1": 1796826600000
