@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796802503329,
+ "heartbeat": 1796803407792,
  "check": {
-  "at": 1796802503329,
-  "ok": false,
-  "why": "VWAP pullback with the trend fired but isn't leading yet; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
+  "at": 1796803407792,
+  "ok": true,
+  "why": "took the trade"
  },
  "days": {
   "2026-11-12": {
@@ -114,6 +114,22 @@
     ],
     "pending": false
    }
+  },
+  "2026-12-09": {
+   "id": "2026-12-09-B",
+   "status": "open",
+   "strat": "break1",
+   "sess": "asia",
+   "dir": 1,
+   "entry": 3763.89,
+   "sl": 3756.42,
+   "tp": 3778.85,
+   "risk": 7.48,
+   "rr": 2,
+   "why": "buy: 15m candle closed above VWAP band 1 (3768.49), stop past VWAP 3759.00 · #1 VWAP band-1 breakout, scoring 0.07R a trade",
+   "tags": [],
+   "openedAt": 1796803407792,
+   "lastCheck": 1796803407792
   }
  },
  "learn": {
@@ -370,7 +386,8 @@
   "acted": {
    "classic_shadow": 499111,
    "fade2": 1796792400000,
-   "pull": 1796801400000
+   "pull": 1796801400000,
+   "break1": 1796802300000
   }
  }
 }
