@@ -1,12 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796850219725,
+ "heartbeat": 1796850526885,
  "check": {
-  "at": 1796850219725,
+  "at": 1796850526885,
   "ok": false,
-  "why": "could not reach OANDA",
-  "err": "Insufficient authorization to perform request. — check the API key, and that Practice/Live matches the account"
+  "why": "prices are back"
  },
  "days": {
   "2026-11-12": {
@@ -270,19 +269,7 @@
     "at": 1796839664319
    }
   },
-  "shadows": [
-   {
-    "day": "2026-12-09",
-    "at": 1796845695511,
-    "strat": "pull",
-    "sess": "ny_pm",
-    "dir": 1,
-    "tags": [],
-    "entry": 3765.77,
-    "sl": 3722.57,
-    "tp": 3852.16
-   }
-  ],
+  "shadows": [],
   "log": [
    {
     "at": 1795609912487,
@@ -325,13 +312,13 @@
     "at": 1796842976894
    },
    "pull": {
-    "n": 13.539,
-    "s": -4.034,
-    "w": 1,
+    "n": 14.268,
+    "s": -1.954,
+    "w": 2,
     "l": 6,
     "rw": 0,
     "rl": 0,
-    "at": 1796846299249
+    "at": 1796850526885
    },
    "fade2": {
     "n": 15.683,
@@ -415,8 +402,8 @@
     "s": -3.881
    },
    "pull|ny_pm": {
-    "n": 1,
-    "s": -1
+    "n": 1.98,
+    "s": 1.02
    },
    "fade2|ny_pm": {
     "n": 1.98,
@@ -429,7 +416,7 @@
     "s": {
      "break1": -0.181,
      "fade3": 0.092,
-     "pull": -0.244,
+     "pull": -0.113,
      "fade2": -0.092,
      "classic": -0.183,
      "lastcall": -0.036
