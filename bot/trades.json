@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796785903610,
+ "heartbeat": 1796786206202,
  "check": {
-  "at": 1796785903610,
+  "at": 1796786206202,
   "ok": false,
-  "why": "band-2 reversal fired but isn't leading yet; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
+  "why": "VWAP pullback with the trend fired but isn't leading yet; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
  "days": {
   "2026-11-12": {
@@ -227,28 +227,6 @@
   "shadows": [
    {
     "day": "2026-12-09",
-    "at": 1796778960913,
-    "strat": "fade2",
-    "sess": "asia",
-    "dir": -1,
-    "tags": [],
-    "entry": 3751.79,
-    "sl": 3774.99,
-    "tp": 3705.39
-   },
-   {
-    "day": "2026-12-09",
-    "at": 1796778960913,
-    "strat": "pull",
-    "sess": "asia",
-    "dir": -1,
-    "tags": [],
-    "entry": 3751.79,
-    "sl": 3774.99,
-    "tp": 3705.39
-   },
-   {
-    "day": "2026-12-09",
     "at": 1796785299486,
     "strat": "fade2",
     "sess": "asia",
@@ -257,6 +235,17 @@
     "entry": 3758.04,
     "sl": 3734.19,
     "tp": 3805.74
+   },
+   {
+    "day": "2026-12-09",
+    "at": 1796786206202,
+    "strat": "pull",
+    "sess": "asia",
+    "dir": 1,
+    "tags": [],
+    "entry": 3775.5,
+    "sl": 3747.95,
+    "tp": 3830.6
    }
   ],
   "log": [
@@ -293,22 +282,22 @@
     "at": 0
    },
    "pull": {
-    "n": 8,
-    "s": -0.304,
-    "w": 0,
-    "l": 0,
-    "rw": 0,
-    "rl": 0,
-    "at": 0
-   },
-   "fade2": {
     "n": 8.84,
-    "s": -2.458,
+    "s": -1.298,
     "w": 0,
     "l": 1,
     "rw": 0,
     "rl": 0,
-    "at": 1796784395424
+    "at": 1796786206202
+   },
+   "fade2": {
+    "n": 9.663,
+    "s": -3.409,
+    "w": 0,
+    "l": 2,
+    "rw": 0,
+    "rl": 0,
+    "at": 1796786206202
    },
    "classic": {
     "n": 9.663,
@@ -335,6 +324,10 @@
     "s": 1.076
    },
    "fade2|asia": {
+    "n": 1.98,
+    "s": -1.98
+   },
+   "pull|asia": {
     "n": 1,
     "s": -1
    }
@@ -345,8 +338,8 @@
     "s": {
      "break1": 0.069,
      "fade3": -0.039,
-     "pull": -0.028,
-     "fade2": -0.208,
+     "pull": -0.11,
+     "fade2": -0.269,
      "classic": 0.085,
      "lastcall": -0.036
     }
@@ -355,7 +348,7 @@
   "acted": {
    "classic_shadow": 499106,
    "fade2": 1796784300000,
-   "pull": 1796778000000
+   "pull": 1796785200000
   }
  }
 }
