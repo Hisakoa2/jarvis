@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796875281976,
+ "heartbeat": 1796877994970,
  "check": {
-  "at": 1796875281976,
+  "at": 1796877994970,
   "ok": false,
   "why": "VWAP pullback with the trend fired but isn't leading yet; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
@@ -280,6 +280,17 @@
     "entry": 3773.84,
     "sl": 3793.02,
     "tp": 3735.46
+   },
+   {
+    "day": "2026-12-10",
+    "at": 1796877994970,
+    "strat": "pull",
+    "sess": "asia",
+    "dir": 1,
+    "tags": [],
+    "entry": 3794.45,
+    "sl": 3779.26,
+    "tp": 3824.84
    }
   ],
   "log": [
@@ -453,7 +464,7 @@
   "acted": {
    "classic_shadow": 499120,
    "fade2": 1796846400000,
-   "pull": 1796874300000,
+   "pull": 1796877000000,
    "break1": 1796845500000,
    "fade3": 1796850000000
   }
