@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796942940251,
+ "heartbeat": 1796944749070,
  "check": {
-  "at": 1796910016267,
+  "at": 1796944749070,
   "ok": false,
-  "why": "prices are back"
+  "why": "no VWAP setup on this candle; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
  "days": {
   "2026-11-12": {
@@ -299,7 +299,25 @@
     "at": 1796839664319
    }
   },
-  "shadows": [],
+  "shadows": [
+   {
+    "day": "2026-12-11",
+    "at": 1796944749070,
+    "strat": "classic",
+    "sess": "asia",
+    "dir": -1,
+    "tags": [
+     "bias_with",
+     "d_agree",
+     "room_tight",
+     "sess:asia",
+     "dir:sell"
+    ],
+    "entry": 3682.77,
+    "sl": 3706.19,
+    "tp": 3632.48
+   }
+  ],
   "log": [
    {
     "at": 1795609912487,
@@ -479,10 +497,21 @@
      "classic": -0.183,
      "lastcall": -0.036
     }
+   },
+   {
+    "day": "2026-12-11",
+    "s": {
+     "break1": -0.013,
+     "fade3": 0.079,
+     "pull": 0.024,
+     "fade2": -0.079,
+     "classic": -0.183,
+     "lastcall": -0.036
+    }
    }
   ],
   "acted": {
-   "classic_shadow": 499120,
+   "classic_shadow": 499151,
    "fade2": 1796923800000,
    "pull": 1796913000000,
    "break1": 1796931000000,
