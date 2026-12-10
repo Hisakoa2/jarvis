@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796901531473,
+ "heartbeat": 1796901835287,
  "check": {
   "at": 1796889743827,
   "ok": true,
@@ -146,7 +146,7 @@
   },
   "2026-12-10": {
    "id": "2026-12-10-S",
-   "status": "open",
+   "status": "closed",
    "strat": "break1",
    "sess": "asia",
    "dir": -1,
@@ -159,8 +159,20 @@
    "tags": [],
    "openedAt": 1796889743827,
    "lastCheck": 1796901300000,
-   "worst": 3787.46,
-   "best": 3756.285
+   "worst": 3790.195,
+   "best": 3756.285,
+   "exit": 3789.06,
+   "reason": "stop",
+   "closedAt": 1796901835287,
+   "result": -26.63,
+   "lesson": {
+    "win": false,
+    "reasons": [
+     "the band-1 breakout never followed through (fake breakout)",
+     "it never really went our way (entry or direction was off)"
+    ],
+    "pending": true
+   }
   }
  },
  "learn": {
@@ -287,19 +299,7 @@
     "at": 1796839664319
    }
   },
-  "shadows": [
-   {
-    "day": "2026-12-10",
-    "at": 1796890664683,
-    "strat": "break1",
-    "sess": "london",
-    "dir": -1,
-    "tags": [],
-    "entry": 3760.6,
-    "sl": 3788.33,
-    "tp": 3705.15
-   }
-  ],
+  "shadows": [],
   "log": [
    {
     "at": 1795609912487,
@@ -316,6 +316,15 @@
     "reasons": [
      "the breakout through band 1 followed through"
     ]
+   },
+   {
+    "at": 1796901835287,
+    "day": "2026-12-10",
+    "win": false,
+    "reasons": [
+     "the band-1 breakout never followed through (fake breakout)",
+     "it never really went our way (entry or direction was off)"
+    ]
    }
   ],
   "seen": {
@@ -324,13 +333,13 @@
   },
   "strats": {
    "break1": {
-    "n": 18.347,
-    "s": -4.679,
+    "n": 19.6,
+    "s": -6.473,
     "w": 3,
-    "l": 11,
+    "l": 13,
     "rw": 1,
-    "rl": 0,
-    "at": 1796901531473
+    "rl": 1,
+    "at": 1796901835287
    },
    "fade3": {
     "n": 9.663,
@@ -396,16 +405,16 @@
     "s": -1.98
    },
    "break1|asia": {
-    "n": 1,
-    "s": 2.003
+    "n": 1.98,
+    "s": 0.963
    },
    "fade2|london": {
     "n": 1.98,
     "s": -1.98
    },
    "break1|london": {
-    "n": 5.707,
-    "s": -0.229
+    "n": 6.593,
+    "s": -1.224
    },
    "classic|ny_am": {
     "n": 1,
@@ -459,7 +468,7 @@
    {
     "day": "2026-12-10",
     "s": {
-     "break1": -0.219,
+     "break1": -0.286,
      "fade3": 0.079,
      "pull": -0.247,
      "fade2": -0.092,
