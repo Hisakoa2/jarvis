@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796888237232,
+ "heartbeat": 1796889743827,
  "check": {
-  "at": 1796888237232,
-  "ok": false,
-  "why": "no VWAP setup on this candle; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
+  "at": 1796889743827,
+  "ok": true,
+  "why": "took the trade"
  },
  "days": {
   "2026-11-12": {
@@ -143,6 +143,22 @@
     ],
     "pending": false
    }
+  },
+  "2026-12-10": {
+   "id": "2026-12-10-S",
+   "status": "open",
+   "strat": "break1",
+   "sess": "asia",
+   "dir": -1,
+   "entry": 3762.43,
+   "sl": 3789.06,
+   "tp": 3709.18,
+   "risk": 26.63,
+   "rr": 2,
+   "why": "sell: 15m candle closed below VWAP band 1 (3766.34), stop past VWAP 3785.66 · #1 VWAP band-1 breakout, scoring -0.18R a trade",
+   "tags": [],
+   "openedAt": 1796889743827,
+   "lastCheck": 1796889743827
   }
  },
  "learn": {
@@ -442,7 +458,7 @@
    "classic_shadow": 499120,
    "fade2": 1796846400000,
    "pull": 1796877000000,
-   "break1": 1796845500000,
+   "break1": 1796888700000,
    "fade3": 1796850000000
   }
  }
