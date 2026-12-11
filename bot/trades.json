@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796951997622,
+ "heartbeat": 1796955313435,
  "check": {
-  "at": 1796951997622,
+  "at": 1796955313435,
   "ok": false,
   "why": "VWAP pullback with the trend fired but isn't leading yet; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
