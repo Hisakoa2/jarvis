@@ -1008,6 +1008,25 @@
   $('setVoiceSel').addEventListener('change', (e) => { Voice.setPref('voiceURI', e.target.value); });
   $('setRate').addEventListener('input', (e) => { Voice.setPref('rate', +e.target.value); $('rateVal').textContent = (+e.target.value).toFixed(2); });
   $('setPitch').addEventListener('input', (e) => { Voice.setPref('pitch', +e.target.value); $('pitchVal').textContent = (+e.target.value).toFixed(2); });
+  // v25.1 sound check: a beep (is the phone making sound at all?) then JARVIS's voice
+  $('soundCheck').addEventListener('click', async () => {
+    const out = $('soundMsg');
+    out.textContent = 'Playing a beep…';
+    let beepOk = true;
+    try { await Voice.beep(); } catch { beepOk = false; }
+    await wait(600);
+    out.textContent = 'Now JARVIS is talking…';
+    let started = false;
+    Voice.speak('Sound check, sir. If you can hear me, we are in business.', { force: true, onStart: () => { started = true; } });
+    await wait(2500);
+    const d = Voice.diag();
+    const tips = [];
+    if (!beepOk) tips.push('The phone blocked the beep. Tap the button again.');
+    if (!started) tips.push('The voice never started. Pick a different voice above and try again.');
+    if (d.muted) tips.push('Voice replies were OFF (speaker button at the top). They are still off for normal replies; tap that button to turn them on.');
+    tips.push('Heard the beep but not the voice? Pick another voice above. Heard neither? Check the ring/silent switch on the side of the phone (orange = silent) and that the sound isn’t going to Bluetooth headphones or a car.');
+    out.innerHTML = `<b>Beep:</b> ${beepOk ? 'played' : 'blocked'} · <b>Voice:</b> ${started ? 'started' : 'did not start'} (${esc(d.voice)}, ${d.voices} voices) · <b>Replies:</b> ${d.muted ? 'muted' : 'on'}<br>${tips.map(esc).join('<br>')}`;
+  });
   $('setPreview').addEventListener('click', () => {
     const T = prefs.title ? `, ${prefs.title}` : '';
     Voice.speak(gold ? `Good day${T}. Gold is at ${Math.round(gold.price.bid)} and the bias is ${gold.bias.bias.toLowerCase()}.` : `Good day${T}. All systems online.`, { force: true });

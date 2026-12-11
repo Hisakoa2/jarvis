@@ -42,11 +42,31 @@ const Voice = (() => {
   if (synth) { loadVoices(); synth.addEventListener?.('voiceschanged', loadVoices); }
   const current = () => voices.find((v) => v.voiceURI === prefs.voiceURI) || voices[0] || null;
 
+  // v25.1: a tiny <audio> clip. Playing media puts the iPhone in "playback" mode, so sound comes
+  // out of the loud speaker and isn't silenced by the ring/silent switch (speech alone can be).
+  function wav(seconds, hz) {
+    const rate = 8000, n = Math.round(rate * seconds), b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+    const str = (o, t) => [...t].forEach((c, i) => (b[o + i] = c.charCodeAt(0)));
+    str(0, 'RIFF'); v.setUint32(4, 36 + n, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); str(36, 'data'); v.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) b[44 + i] = hz ? 128 + Math.round(60 * Math.sin((2 * Math.PI * hz * i) / rate) * Math.min(1, (n - i) / 400)) : 128;
+    return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+  }
+  let keepAlive = null;
+  function wakeSpeaker() {
+    try {
+      if (!keepAlive) { keepAlive = new Audio(wav(0.3)); keepAlive.setAttribute('playsinline', ''); keepAlive.preload = 'auto'; }
+      keepAlive.currentTime = 0; const p = keepAlive.play(); p && p.catch(() => {});
+    } catch {}
+  }
+  function beep() { try { const a = new Audio(wav(0.35, 880)); a.setAttribute('playsinline', ''); return a.play(); } catch (e) { return Promise.reject(e); } }
+
   // iPhone only allows speech after a tap — speak a silent word on the first tap.
   let unlocked = false;
   function unlock() {
     if (unlocked || !synth) return;
     unlocked = true;
+    wakeSpeaker();
     const u = new SpeechSynthesisUtterance(' ');
     u.volume = 0;
     synth.speak(u);
@@ -79,6 +99,7 @@ const Voice = (() => {
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
     u.rate = prefs.rate;
     u.pitch = prefs.pitch;
+    const micWasOn = !!rec || Ear.live(); // check BEFORE pauseWake() switches it off
     speaking = true; pauseWake();
     let done = false;
     const finish = () => {
@@ -90,9 +111,16 @@ const Voice = (() => {
     u.onend = u.onerror = finish;
     // safety net: some browsers never fire onend (or never start) — free the mic anyway
     clearInterval(watch);
-    const t0 = Date.now();
-    watch = setInterval(() => { if (Date.now() - t0 > 2000 && !synth.speaking && !synth.pending) finish(); }, 1000);
-    synth.speak(u);
+    // v25.1: was the mic on? Turn it fully off and give the iPhone a moment to switch back to the loud speaker
+    Ear.hardStop();
+    const go = () => {
+      if (id !== seq) return;
+      wakeSpeaker();
+      const t0 = Date.now();
+      watch = setInterval(() => { if (Date.now() - t0 > 2000 && !synth.speaking && !synth.pending) finish(); }, 1000);
+      synth.speak(u);
+    };
+    if (micWasOn) setTimeout(go, 450); else go();
   }
   function stopSpeaking() { if (synth) synth.cancel(); speaking = false; emit('idle'); }
 
@@ -156,6 +184,9 @@ const Voice = (() => {
       });
     }
     function cancel() { if (mr) { try { mr.onstop = null; mr.stop(); } catch {} mr = null; } release(); }
+    // v25.1: before JARVIS talks, the mic must be fully off — on iPhone an open mic sends all sound to the earpiece
+    function live() { return !!mr || !!(stream && stream.active); }
+    function hardStop() { if (mr) { try { mr.onstop = null; mr.stop(); } catch {} mr = null; } if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } }
 
     // ---- on-device Whisper (transformers.js; GPU when available) ----
     let asr = null;
@@ -248,7 +279,7 @@ const Voice = (() => {
     document.addEventListener('visibilitychange', () => { if (document.hidden) flag('jarvis.whisperBusy', null); else if (st.state === 'downloading' || st.state === 'warming') flag('jarvis.whisperBusy', '1'); });
     addEventListener('pagehide', () => flag('jarvis.whisperBusy', null));
     const manualLoad = () => { flag('jarvis.whisperCrashed', null); if (st.state === 'crashed') st.state = 'off'; return load(); };
-    return { on, start, finish, cancel, load: manualLoad, phone: PHONE, recording: () => !!mr, status: () => ({ ...st, saved: savedFlag() }), onStatus: (f) => subs.push(f), setJudge: (f) => { judge = f; } };
+    return { on, start, finish, cancel, live, hardStop, load: manualLoad, phone: PHONE, recording: () => !!mr, status: () => ({ ...st, saved: savedFlag() }), onStatus: (f) => subs.push(f), setJudge: (f) => { judge = f; } };
   })();
 
   function stopRec() { if (rec) { try { rec.onend = null; rec.abort(); } catch {} } rec = null; recMode = null; }
@@ -360,6 +391,8 @@ const Voice = (() => {
     canListen: !!Rec,
     ear: Ear,
     canSpeak: !!synth,
+    beep,
+    diag: () => ({ muted: prefs.muted, voice: current() ? current().name : 'none', voices: voices.length, micOn: !!rec || Ear.live(), handsFree: !!prefs.handsFree, speaking: !!(synth && synth.speaking), unlocked }),
     isSpeaking: () => speaking,
   };
 })();
