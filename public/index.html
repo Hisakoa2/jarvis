@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    // v25.2: if anything breaks while JARVIS loads, show it on screen (instead of a dead "tap to engage")
+    window.__jerr = [];
+    window.addEventListener('error', function (e) {
+      var m = (e.message || 'error') + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '');
+      window.__jerr.push(m);
+      var b = document.getElementById('jerr');
+      if (!b && document.body) { b = document.createElement('div'); b.id = 'jerr'; b.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#300;color:#fbb;border:1px solid #f55;padding:8px 10px;font:12px/1.4 monospace;white-space:pre-wrap'; b.onclick = function () { location.reload(); }; document.body.appendChild(b); }
+      if (b) b.textContent = 'JARVIS hit a problem (tap here to reload). Send Claude this: ' + window.__jerr.slice(-3).join(' | ');
+    });
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#02070d">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,12 +28,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@200;300;400;500;600&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="hud.css">
-  <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="future.css">
-  <link rel="stylesheet" href="jarvis-ui.css">
-  <script src="themes.js"></script>
+  <link rel="stylesheet" href="style.css?v=25.2">
+  <link rel="stylesheet" href="hud.css?v=25.2">
+  <link rel="stylesheet" href="theme.css?v=25.2">
+  <link rel="stylesheet" href="future.css?v=25.2">
+  <link rel="stylesheet" href="jarvis-ui.css?v=25.2">
+  <script src="themes.js?v=25.2"></script>
 </head>
 <body>
   <div class="scanlines" aria-hidden="true"></div>
@@ -68,7 +79,7 @@
       <button type="button" id="headerCore" class="header-core" aria-label="Talk to JARVIS" title="Talk to JARVIS"></button>
       <div>
         <div class="brand-name">J.A.R.V.I.S.</div>
-        <div class="brand-sub">PERSONAL COMMAND CENTER · <span class="ver">v25.1</span></div>
+        <div class="brand-sub">PERSONAL COMMAND CENTER · <span class="ver">v25.2</span></div>
       </div>
     </div>
     <div class="status">
@@ -367,27 +378,27 @@
     </form>
   </dialog>
 
-  <script src="sessions.js"></script>
-  <script src="bias-rules.js"></script>
-  <script src="data.js"></script>
-  <script src="news.js"></script>
-  <script src="paper.js"></script>
-  <script src="calendar.js"></script>
-  <script src="weather.js"></script>
-  <script src="reminders.js"></script>
-  <script src="voice.js"></script>
-  <script src="lexicon.js"></script>
-  <script src="extras.js"></script>
-  <script src="talk.js"></script>
-  <script src="vwap.js"></script>
-  <script src="learn.js"></script>
-  <script src="brain.js"></script>
-  <script src="life.js"></script>
-  <script src="ai.js"></script>
-  <script src="push-key.js"></script>
-  <script src="alerts.js"></script>
-  <script src="emblem.js"></script>
-  <script src="app.js"></script>
-  <script src="future.js"></script>
+  <script src="sessions.js?v=25.2"></script>
+  <script src="bias-rules.js?v=25.2"></script>
+  <script src="data.js?v=25.2"></script>
+  <script src="news.js?v=25.2"></script>
+  <script src="paper.js?v=25.2"></script>
+  <script src="calendar.js?v=25.2"></script>
+  <script src="weather.js?v=25.2"></script>
+  <script src="reminders.js?v=25.2"></script>
+  <script src="voice.js?v=25.2"></script>
+  <script src="lexicon.js?v=25.2"></script>
+  <script src="extras.js?v=25.2"></script>
+  <script src="talk.js?v=25.2"></script>
+  <script src="vwap.js?v=25.2"></script>
+  <script src="learn.js?v=25.2"></script>
+  <script src="brain.js?v=25.2"></script>
+  <script src="life.js?v=25.2"></script>
+  <script src="ai.js?v=25.2"></script>
+  <script src="push-key.js?v=25.2"></script>
+  <script src="alerts.js?v=25.2"></script>
+  <script src="emblem.js?v=25.2"></script>
+  <script src="app.js?v=25.2"></script>
+  <script src="future.js?v=25.2"></script>
 </body>
 </html>

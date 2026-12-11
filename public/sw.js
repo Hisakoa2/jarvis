@@ -34,6 +34,13 @@ self.addEventListener('push', (e) => {
   })());
 });
 
+// v25.2: always fetch the newest page (skip the phone's 10-minute cache), so an update shows up
+// on the next open and old and new files never get mixed. Everything else loads normally.
+self.addEventListener('fetch', (e) => {
+  if (e.request.mode !== 'navigate') return;
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).catch(() => fetch(e.request)));
+});
+
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   e.waitUntil((async () => {

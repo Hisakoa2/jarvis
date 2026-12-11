@@ -1009,7 +1009,7 @@
   $('setRate').addEventListener('input', (e) => { Voice.setPref('rate', +e.target.value); $('rateVal').textContent = (+e.target.value).toFixed(2); });
   $('setPitch').addEventListener('input', (e) => { Voice.setPref('pitch', +e.target.value); $('pitchVal').textContent = (+e.target.value).toFixed(2); });
   // v25.1 sound check: a beep (is the phone making sound at all?) then JARVIS's voice
-  $('soundCheck').addEventListener('click', async () => {
+  $('soundCheck')?.addEventListener('click', async () => {
     const out = $('soundMsg');
     out.textContent = 'Playing a beep…';
     let beepOk = true;
@@ -1115,7 +1115,7 @@
   // timers (chime) and water reminders
   // ---------- v25 phone alerts + home screen badge ----------
   async function renderAlerts(code) {
-    if (typeof Alerts === 'undefined') return;
+    if (typeof Alerts === 'undefined' || !$('alertState')) return;
     const s = await Alerts.status();
     $('alertState').innerHTML = s.on ? '<span class="up">●</span> Alerts are <b>on</b> on this device.' : `<span class="warn">●</span> ${s.why ? esc(s.why) : 'Alerts are off on this device.'}`;
     $('alertOn').textContent = s.on ? 'SHOW ALERT CODE' : 'ENABLE ALERTS';
@@ -1124,19 +1124,19 @@
     $('alertCode').value = c || '';
     $('alertShare').hidden = !navigator.share;
   }
-  $('alertOn').addEventListener('click', async () => {
+  $('alertOn')?.addEventListener('click', async () => {
     $('alertMsg').textContent = 'Asking your phone…';
     try { const code = await Alerts.enable(); $('alertMsg').innerHTML = '<span class="up">Alerts allowed.</span> One last step below.'; await renderAlerts(code); }
     catch (e) { $('alertMsg').innerHTML = `<span class="down">${esc(e.message || 'Couldn’t turn alerts on.')}</span>`; }
   });
-  $('alertTest').addEventListener('click', async () => {
+  $('alertTest')?.addEventListener('click', async () => {
     try { await Alerts.test(); $('alertMsg').textContent = 'Test sent. Check your notifications.'; } catch (e) { $('alertMsg').innerHTML = `<span class="down">${esc(e.message)}</span>`; }
   });
-  $('alertCopy').addEventListener('click', async () => {
+  $('alertCopy')?.addEventListener('click', async () => {
     const t = $('alertCode').value;
     try { await navigator.clipboard.writeText(t); $('alertMsg').textContent = 'Copied.'; } catch { $('alertCode').select(); document.execCommand('copy'); $('alertMsg').textContent = 'Copied.'; }
   });
-  $('alertShare').addEventListener('click', () => { navigator.share && navigator.share({ title: 'JARVIS alert code', text: $('alertCode').value }).catch(() => {}); });
+  $('alertShare')?.addEventListener('click', () => { navigator.share && navigator.share({ title: 'JARVIS alert code', text: $('alertCode').value }).catch(() => {}); });
   // opening JARVIS (or coming back to it) clears the number on the icon
   if (typeof Alerts !== 'undefined') {
     Alerts.clearBadge();
