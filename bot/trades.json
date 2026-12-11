@@ -1,12 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797004844562,
+ "heartbeat": 1797005157794,
  "check": {
-  "at": 1797004844562,
+  "at": 1797005157794,
   "ok": false,
-  "why": "could not reach OANDA",
-  "err": "HTTP 504"
+  "why": "prices are back"
  },
  "days": {
   "2026-11-12": {
@@ -440,6 +439,23 @@
     "entry": 3692.66,
     "sl": 3716.01,
     "tp": 3643.95
+   },
+   {
+    "day": "2026-12-11",
+    "at": 1797005157794,
+    "strat": "classic",
+    "sess": "ny_am",
+    "dir": -1,
+    "tags": [
+     "bias_with",
+     "d_agree",
+     "room_tight",
+     "sess:ny_am",
+     "dir:sell"
+    ],
+    "entry": 3691.39,
+    "sl": 3716.01,
+    "tp": 3632.4
    }
   ],
   "log": [
@@ -651,7 +667,7 @@
    }
   ],
   "acted": {
-   "classic_shadow": 499167,
+   "classic_shadow": 499168,
    "fade2": 1796991300000,
    "pull": 1796954400000,
    "break1": 1796998500000,
