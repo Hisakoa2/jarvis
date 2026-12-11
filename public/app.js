@@ -1023,6 +1023,7 @@
     const tips = [];
     if (!beepOk) tips.push('The phone blocked the beep. Tap the button again.');
     if (!started) tips.push('The voice never started. Pick a different voice above and try again.');
+    if ((window.__jerrOther || []).length) tips.push(`Note: ${window.__jerrOther.length} error(s) from a script that isn’t JARVIS (a Safari extension or content blocker). Harmless to JARVIS.`);
     if (d.muted) tips.push('Voice replies were OFF (speaker button at the top). They are still off for normal replies; tap that button to turn them on.');
     tips.push('Heard the beep but not the voice? Pick another voice above. Heard neither? Check the ring/silent switch on the side of the phone (orange = silent) and that the sound isn’t going to Bluetooth headphones or a car.');
     out.innerHTML = `<b>Beep:</b> ${beepOk ? 'played' : 'blocked'} · <b>Voice:</b> ${started ? 'started' : 'did not start'} (${esc(d.voice)}, ${d.voices} voices) · <b>Replies:</b> ${d.muted ? 'muted' : 'on'}<br>${tips.map(esc).join('<br>')}`;

@@ -4,9 +4,13 @@
   <meta charset="utf-8">
   <script>
     // v25.2: if anything breaks while JARVIS loads, show it on screen (instead of a dead "tap to engage")
-    window.__jerr = [];
+    // v25.3: only JARVIS's OWN files. A bare "Script error." comes from scripts that aren't ours
+    // (Safari extensions, content blockers, translators): harmless to JARVIS, so it's only noted quietly.
+    window.__jerr = []; window.__jerrOther = [];
     window.addEventListener('error', function (e) {
+      var ours = !!e.filename && e.filename.indexOf(location.origin) === 0;
       var m = (e.message || 'error') + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '');
+      if (!ours) { window.__jerrOther.push(m); return; }
       window.__jerr.push(m);
       var b = document.getElementById('jerr');
       if (!b && document.body) { b = document.createElement('div'); b.id = 'jerr'; b.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#300;color:#fbb;border:1px solid #f55;padding:8px 10px;font:12px/1.4 monospace;white-space:pre-wrap'; b.onclick = function () { location.reload(); }; document.body.appendChild(b); }
@@ -28,12 +32,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@200;300;400;500;600&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=25.2">
-  <link rel="stylesheet" href="hud.css?v=25.2">
-  <link rel="stylesheet" href="theme.css?v=25.2">
-  <link rel="stylesheet" href="future.css?v=25.2">
-  <link rel="stylesheet" href="jarvis-ui.css?v=25.2">
-  <script src="themes.js?v=25.2"></script>
+  <link rel="stylesheet" href="style.css?v=25.3">
+  <link rel="stylesheet" href="hud.css?v=25.3">
+  <link rel="stylesheet" href="theme.css?v=25.3">
+  <link rel="stylesheet" href="future.css?v=25.3">
+  <link rel="stylesheet" href="jarvis-ui.css?v=25.3">
+  <script src="themes.js?v=25.3"></script>
 </head>
 <body>
   <div class="scanlines" aria-hidden="true"></div>
@@ -79,7 +83,7 @@
       <button type="button" id="headerCore" class="header-core" aria-label="Talk to JARVIS" title="Talk to JARVIS"></button>
       <div>
         <div class="brand-name">J.A.R.V.I.S.</div>
-        <div class="brand-sub">PERSONAL COMMAND CENTER · <span class="ver">v25.2</span></div>
+        <div class="brand-sub">PERSONAL COMMAND CENTER · <span class="ver">v25.3</span></div>
       </div>
     </div>
     <div class="status">
@@ -378,27 +382,27 @@
     </form>
   </dialog>
 
-  <script src="sessions.js?v=25.2"></script>
-  <script src="bias-rules.js?v=25.2"></script>
-  <script src="data.js?v=25.2"></script>
-  <script src="news.js?v=25.2"></script>
-  <script src="paper.js?v=25.2"></script>
-  <script src="calendar.js?v=25.2"></script>
-  <script src="weather.js?v=25.2"></script>
-  <script src="reminders.js?v=25.2"></script>
-  <script src="voice.js?v=25.2"></script>
-  <script src="lexicon.js?v=25.2"></script>
-  <script src="extras.js?v=25.2"></script>
-  <script src="talk.js?v=25.2"></script>
-  <script src="vwap.js?v=25.2"></script>
-  <script src="learn.js?v=25.2"></script>
-  <script src="brain.js?v=25.2"></script>
-  <script src="life.js?v=25.2"></script>
-  <script src="ai.js?v=25.2"></script>
-  <script src="push-key.js?v=25.2"></script>
-  <script src="alerts.js?v=25.2"></script>
-  <script src="emblem.js?v=25.2"></script>
-  <script src="app.js?v=25.2"></script>
-  <script src="future.js?v=25.2"></script>
+  <script src="sessions.js?v=25.3"></script>
+  <script src="bias-rules.js?v=25.3"></script>
+  <script src="data.js?v=25.3"></script>
+  <script src="news.js?v=25.3"></script>
+  <script src="paper.js?v=25.3"></script>
+  <script src="calendar.js?v=25.3"></script>
+  <script src="weather.js?v=25.3"></script>
+  <script src="reminders.js?v=25.3"></script>
+  <script src="voice.js?v=25.3"></script>
+  <script src="lexicon.js?v=25.3"></script>
+  <script src="extras.js?v=25.3"></script>
+  <script src="talk.js?v=25.3"></script>
+  <script src="vwap.js?v=25.3"></script>
+  <script src="learn.js?v=25.3"></script>
+  <script src="brain.js?v=25.3"></script>
+  <script src="life.js?v=25.3"></script>
+  <script src="ai.js?v=25.3"></script>
+  <script src="push-key.js?v=25.3"></script>
+  <script src="alerts.js?v=25.3"></script>
+  <script src="emblem.js?v=25.3"></script>
+  <script src="app.js?v=25.3"></script>
+  <script src="future.js?v=25.3"></script>
 </body>
 </html>
