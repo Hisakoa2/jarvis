@@ -1,11 +1,12 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797015435787,
+ "heartbeat": 1797015738218,
  "check": {
-  "at": 1797005157794,
+  "at": 1797015738218,
   "ok": false,
-  "why": "prices are back"
+  "why": "could not reach OANDA",
+  "err": "HTTP 504"
  },
  "days": {
   "2026-11-12": {
