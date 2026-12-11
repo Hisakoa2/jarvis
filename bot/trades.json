@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796948381139,
+ "heartbeat": 1796951695027,
  "check": {
-  "at": 1796948381139,
+  "at": 1796951695027,
   "ok": false,
   "why": "no VWAP setup on this candle; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
