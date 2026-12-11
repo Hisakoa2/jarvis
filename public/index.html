@@ -68,7 +68,7 @@
       <button type="button" id="headerCore" class="header-core" aria-label="Talk to JARVIS" title="Talk to JARVIS"></button>
       <div>
         <div class="brand-name">J.A.R.V.I.S.</div>
-        <div class="brand-sub">PERSONAL COMMAND CENTER · <span class="ver">v24.1</span></div>
+        <div class="brand-sub">PERSONAL COMMAND CENTER · <span class="ver">v25.0</span></div>
       </div>
     </div>
     <div class="status">
@@ -292,6 +292,26 @@
       </div>
 
       <div class="set-block">
+        <div class="set-title">PHONE ALERTS</div>
+        <p class="dim small">JARVIS pings your phone when a setup is forming, when it takes a trade, and when the trade closes, even with the app closed. The home screen icon shows a number until you open JARVIS.</p>
+        <div class="set-mode" id="alertState">—</div>
+        <div class="set-actions">
+          <button type="button" class="cmd-go" id="alertOn">ENABLE ALERTS</button>
+          <button type="button" class="ghost-btn" id="alertTest">TEST</button>
+        </div>
+        <div id="alertCodeBox" hidden>
+          <p class="dim small"><b>Last step, once:</b> send this alert code to your PC (Share → Mail or Messages to yourself), then double-click <b>Set up phone alerts.bat</b> in the JARVIS folder and paste it in.</p>
+          <textarea id="alertCode" readonly rows="3" spellcheck="false" style="width:100%;font-size:11px;word-break:break-all"></textarea>
+          <div class="set-actions">
+            <button type="button" class="ghost-btn" id="alertCopy">COPY CODE</button>
+            <button type="button" class="ghost-btn" id="alertShare">SHARE</button>
+          </div>
+        </div>
+        <p class="dim small"><b>Badge only, no pop-ups:</b> iPhone Settings → Notifications → JARVIS → turn off Sounds and Banners, keep Badges on.</p>
+        <div class="set-msg" id="alertMsg"></div>
+      </div>
+
+      <div class="set-block">
         <div class="set-title">DATA SOURCE</div>
         <div class="set-mode" id="setMode">—</div>
       </div>
@@ -363,6 +383,8 @@
   <script src="brain.js"></script>
   <script src="life.js"></script>
   <script src="ai.js"></script>
+  <script src="push-key.js"></script>
+  <script src="alerts.js"></script>
   <script src="emblem.js"></script>
   <script src="app.js"></script>
   <script src="future.js"></script>

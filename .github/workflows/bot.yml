@@ -33,11 +33,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      # v25 phone alerts: the library that sends iPhone notifications
+      - name: Install the phone alert sender
+        run: npm install --no-save --no-package-lock --no-audit --no-fund web-push@3.6.7 || echo "alerts library failed to install - trading continues without alerts"
       - name: Check the market every 5 minutes
         env:
           OANDA_API_KEY: ${{ secrets.OANDA_API_KEY }}
           OANDA_ACCOUNT_ID: ${{ secrets.OANDA_ACCOUNT_ID }}
           OANDA_ENV: ${{ secrets.OANDA_ENV }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
         run: |
           git -C botdata config user.name "JARVIS cloud trader"
           git -C botdata config user.email "41898282+github-actions[bot]@users.noreply.github.com"

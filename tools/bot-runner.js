@@ -55,6 +55,10 @@ function writeState(s) { fs.mkdirSync(path.dirname(STATE), { recursive: true });
   const endOf = (day) => { const [y, m, d] = day.slice(0, 10).split('-').map(Number); return Sessions.zonedToUtc(y, m, d, 16, 50, NY); };
 
   const st = { ...prev, enabled: true, heartbeat: now };
+  // v25 phone alerts: collected during this check, sent at the end
+  const notes = [];
+  const nm = (k) => (Playbook && Playbook.STRATS && Playbook.STRATS[k] ? Playbook.STRATS[k].name : k);
+  const side = (d) => (d > 0 ? 'BUY' : 'SELL');
   st.learn = Learn.ensure(prev.learn);
   const L = st.learn;
   try { await News.load(true); console.log('News events loaded:', News.ok()); } catch (e) { console.log('News not loaded:', e.message); }
@@ -104,6 +108,9 @@ function writeState(s) { fs.mkdirSync(path.dirname(STATE), { recursive: true });
       L.log.push({ at: now, day, win: t.result > 0, reasons: rv.reasons });
       while (L.log.length > 50) L.log.shift();
       console.log(`Lesson: ${rv.reasons.join('; ')}`);
+      const R = t.risk ? Math.round((t.result / t.risk) * 10) / 10 : 0;
+      const how = t.reason === 'tp' ? 'Target hit' : t.reason === 'stop' ? 'Stopped out' : 'Closed at the 4:50 PM cut-off';
+      notes.push({ tag: `close-${t.id}`, title: `${t.result > 0 ? '✅' : '❌'} ${how}: ${R > 0 ? '+' : ''}${R}R`, body: `${side(t.dir)} ${t.entry} → ${t.exit}. ${t.result > 0 ? 'Nicely done, sir.' : 'On to the next one, sir.'}` });
     }
   }
 
@@ -136,9 +143,10 @@ function writeState(s) { fs.mkdirSync(path.dirname(STATE), { recursive: true });
   if (c.ok) sigs.push({ strat: 'classic', dir: c.dir, entry: c.dir > 0 ? price.ask : price.bid, sl: c.sl, tp: c.tp, risk: Math.abs((c.dir > 0 ? price.ask : price.bid) - c.sl), bar: Math.floor(now / 900e3) * 900e3, sess: Playbook.sessOf(now), why: c.why, tags: c.tags });
   // practice trade every strategy that fired (once per 15m candle each)
   const r2 = (n) => Math.round(n * 100) / 100;
+  const fresh = []; // signals that just appeared this check (for the "setup forming" alert)
   for (const s of sigs) {
     if (L.acted[s.strat] === s.bar) continue;
-    if (Learn.addShadow(L, { day, at: now, strat: s.strat, sess: s.sess, dir: s.dir, tags: s.tags || [], entry: r2(s.entry), sl: r2(s.sl), tp: r2(s.tp) })) { L.acted[s.strat] = s.bar; console.log(`Practice trade (${s.strat}): ${s.dir > 0 ? 'BUY' : 'SELL'} @ ${r2(s.entry)} SL ${r2(s.sl)} TP ${r2(s.tp)}`); }
+    if (Learn.addShadow(L, { day, at: now, strat: s.strat, sess: s.sess, dir: s.dir, tags: s.tags || [], entry: r2(s.entry), sl: r2(s.sl), tp: r2(s.tp) })) { L.acted[s.strat] = s.bar; fresh.push(s); console.log(`Practice trade (${s.strat}): ${s.dir > 0 ? 'BUY' : 'SELL'} @ ${r2(s.entry)} SL ${r2(s.sl)} TP ${r2(s.tp)}`); }
   }
   // the old classic practice trade (looser score) still feeds the tag learning
   if (c.shadow && !c.ok && L.acted.classic_shadow !== Math.floor(now / 3600e3)) {
@@ -154,7 +162,17 @@ function writeState(s) { fs.mkdirSync(path.dirname(STATE), { recursive: true });
       L.acted[s.strat] = s.bar;
       L.shadows = L.shadows.filter((x) => !(x.at === now && x.strat === s.strat)); // it's a real trade now — don't count it twice
       console.log(`Opened ${slot} (${s.strat}): ${s.dir > 0 ? 'BUY' : 'SELL'} @ ${r2(entry)} SL ${r2(s.sl)} TP ${r2(s.tp)} — ${d.why}`);
-    } else console.log(`No trade yet: ${d.why}`);
+      notes.push({ tag: `open-${st.days[slot].id}`, title: `🎯 JARVIS took a ${side(s.dir)}`, body: `${side(s.dir)} gold @ ${r2(entry)} · SL ${r2(s.sl)} · TP ${r2(s.tp)} (1:${r2(Math.abs(s.tp - entry) / risk)}). ${nm(s.strat)}.` });
+    } else {
+      console.log(`No trade yet: ${d.why}`);
+      // a setup just showed up but JARVIS is still waiting on it: heads-up, at most 3 a day
+      const a = (st.alerts && st.alerts.day === day) ? st.alerts : { day, forming: 0 };
+      if (fresh.length && a.forming < 3) {
+        const f = fresh[0];
+        a.forming++; st.alerts = a;
+        notes.push({ tag: `form-${day}-${a.forming}`, title: `👀 Setup forming: ${side(f.dir)}`, body: `${nm(f.strat)} near ${r2(f.entry)}. JARVIS may take it, sir.` });
+      }
+    }
   }
   Playbook.snapshot(L, day);
 
@@ -166,4 +184,27 @@ function writeState(s) { fs.mkdirSync(path.dirname(STATE), { recursive: true });
   if (!changed) st.heartbeat = prev.heartbeat || 0;
   writeState(st);
   out('changed', changed ? 1 : 0);
+  await sendAlerts(notes);
 })().catch((e) => { console.error(e); process.exitCode = 1; });
+
+// ---- v25: phone alerts (Web Push). Needs the VAPID_PRIVATE_KEY + PUSH_SUBSCRIPTION secrets
+//      (Set up phone alerts.bat). The public half of the key lives in public/push-key.js.
+async function sendAlerts(notes) {
+  if (!notes.length) return;
+  const priv = process.env.VAPID_PRIVATE_KEY, subRaw = process.env.PUSH_SUBSCRIPTION;
+  if (!priv || !subRaw) { console.log(`Phone alerts not set up — skipped ${notes.length}: ${notes.map((n) => n.title).join(' | ')}`); return; }
+  let webpush;
+  try { webpush = require('web-push'); } catch { console.log('web-push not installed — alerts skipped'); return; }
+  const m = /JARVIS_PUSH_KEY\s*=\s*'([^']+)'/.exec(fs.readFileSync(path.join(PUB, 'push-key.js'), 'utf8'));
+  if (!m) { console.log('public/push-key.js missing — alerts skipped'); return; }
+  webpush.setVapidDetails('https://hisakoa2.github.io/jarvis/', m[1], priv.trim());
+  // one code or several (one per line / comma) — each is base64url JSON, or plain JSON
+  const subs = [];
+  for (const part of subRaw.split(/[\s,]+/).filter(Boolean)) {
+    try { subs.push(JSON.parse(part.startsWith('{') ? part : Buffer.from(part, 'base64url').toString('utf8'))); } catch { console.log('An alert code could not be read'); }
+  }
+  for (const n of notes) for (const sub of subs) {
+    try { await webpush.sendNotification(sub, JSON.stringify(n), { TTL: 6 * 3600, urgency: 'high' }); console.log(`Alert sent: ${n.title}`); }
+    catch (e) { console.log(`Alert failed (${e.statusCode || ''}): ${String(e.body || e.message).slice(0, 120)}`); }
+  }
+}

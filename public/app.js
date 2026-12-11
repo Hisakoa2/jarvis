@@ -905,6 +905,7 @@
     $('setRate').value = Voice.prefs.rate; $('setPitch').value = Voice.prefs.pitch;
     $('rateVal').textContent = (+Voice.prefs.rate).toFixed(2); $('pitchVal').textContent = (+Voice.prefs.pitch).toFixed(2);
     fillVoices();
+    renderAlerts();
     const m = await Data.mode();
     $('setMode').innerHTML = {
       direct: '<span class="up">●</span> Using the OANDA key saved on <b>this device</b>.',
@@ -1093,6 +1094,36 @@
   }
   setInterval(() => { if (document.body.classList.contains('engaged')) remindPop(Reminders.takeDue(Date.now())); }, 15000);
   // timers (chime) and water reminders
+  // ---------- v25 phone alerts + home screen badge ----------
+  async function renderAlerts(code) {
+    if (typeof Alerts === 'undefined') return;
+    const s = await Alerts.status();
+    $('alertState').innerHTML = s.on ? '<span class="up">●</span> Alerts are <b>on</b> on this device.' : `<span class="warn">●</span> ${s.why ? esc(s.why) : 'Alerts are off on this device.'}`;
+    $('alertOn').textContent = s.on ? 'SHOW ALERT CODE' : 'ENABLE ALERTS';
+    const c = code || (s.on ? s.code : '');
+    $('alertCodeBox').hidden = !c || !code;
+    $('alertCode').value = c || '';
+    $('alertShare').hidden = !navigator.share;
+  }
+  $('alertOn').addEventListener('click', async () => {
+    $('alertMsg').textContent = 'Asking your phone…';
+    try { const code = await Alerts.enable(); $('alertMsg').innerHTML = '<span class="up">Alerts allowed.</span> One last step below.'; await renderAlerts(code); }
+    catch (e) { $('alertMsg').innerHTML = `<span class="down">${esc(e.message || 'Couldn’t turn alerts on.')}</span>`; }
+  });
+  $('alertTest').addEventListener('click', async () => {
+    try { await Alerts.test(); $('alertMsg').textContent = 'Test sent. Check your notifications.'; } catch (e) { $('alertMsg').innerHTML = `<span class="down">${esc(e.message)}</span>`; }
+  });
+  $('alertCopy').addEventListener('click', async () => {
+    const t = $('alertCode').value;
+    try { await navigator.clipboard.writeText(t); $('alertMsg').textContent = 'Copied.'; } catch { $('alertCode').select(); document.execCommand('copy'); $('alertMsg').textContent = 'Copied.'; }
+  });
+  $('alertShare').addEventListener('click', () => { navigator.share && navigator.share({ title: 'JARVIS alert code', text: $('alertCode').value }).catch(() => {}); });
+  // opening JARVIS (or coming back to it) clears the number on the icon
+  if (typeof Alerts !== 'undefined') {
+    Alerts.clearBadge();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) Alerts.clearBadge(); });
+  }
+
   // one shared sound engine, woken by the first tap (iPhone blocks sound made before a tap,
   // and a new engine per chime stayed asleep)
   let audioCtx = null;
