@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1796979770220,
+ "heartbeat": 1796980072655,
  "check": {
   "at": 1796973433136,
   "ok": true,
@@ -176,7 +176,7 @@
   },
   "2026-12-11": {
    "id": "2026-12-11-B",
-   "status": "open",
+   "status": "closed",
    "strat": "break1",
    "sess": "asia",
    "dir": 1,
@@ -190,7 +190,18 @@
    "openedAt": 1796973433136,
    "lastCheck": 1796979600000,
    "worst": 3672.455,
-   "best": 3717.99
+   "best": 3722.435,
+   "exit": 3721.44,
+   "reason": "tp",
+   "closedAt": 1796979900000,
+   "result": 43.17,
+   "lesson": {
+    "win": true,
+    "reasons": [
+     "the breakout through band 1 followed through"
+    ],
+    "pending": false
+   }
   }
  },
  "learn": {
@@ -400,6 +411,14 @@
      "the band-1 breakout never followed through (fake breakout)",
      "it never really went our way (entry or direction was off)"
     ]
+   },
+   {
+    "at": 1796980072655,
+    "day": "2026-12-11",
+    "win": true,
+    "reasons": [
+     "the breakout through band 1 followed through"
+    ]
    }
   ],
   "seen": {
@@ -408,13 +427,13 @@
   },
   "strats": {
    "break1": {
-    "n": 23.61,
-    "s": -0.352,
-    "w": 9,
+    "n": 24.138,
+    "s": 1.656,
+    "w": 10,
     "l": 14,
-    "rw": 1,
+    "rw": 2,
     "rl": 1,
-    "at": 1796939628397
+    "at": 1796980072655
    },
    "fade3": {
     "n": 9.663,
@@ -480,8 +499,8 @@
     "s": 3.118
    },
    "break1|asia": {
-    "n": 1.98,
-    "s": 0.963
+    "n": 2.94,
+    "s": 2.944
    },
    "fade2|london": {
     "n": 1.98,
@@ -558,7 +577,7 @@
    {
     "day": "2026-12-11",
     "s": {
-     "break1": -0.013,
+     "break1": 0.061,
      "fade3": 0.079,
      "pull": -0.058,
      "fade2": -0.122,
