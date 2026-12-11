@@ -50,6 +50,7 @@ const Voice = (() => {
     const u = new SpeechSynthesisUtterance(' ');
     u.volume = 0;
     synth.speak(u);
+    try { window.JarvisAudio && window.JarvisAudio.resume(); } catch {}
   }
   ['touchend', 'click', 'keydown'].forEach((ev) => document.addEventListener(ev, unlock, { passive: true }));
 
@@ -63,16 +64,34 @@ const Voice = (() => {
       .replace(/(\d),(\d{3})/g, '$1$2').replace(/\s+/g, ' ').trim();
   }
 
+  // v24.1: the mic is switched off BEFORE speech is queued, not when it starts.
+  // On iPhone, an open mic moves sound to the quiet earpiece (or cuts it), and the
+  // hands-free mic used to start 400 ms after the greeting, before the voice had begun.
+  let seq = 0, watch = null;
   function speak(text, { force = false, onStart, onEnd } = {}) {
     if (!synth || (!force && prefs.muted) || !text) { onEnd && onEnd(); return; }
-    synth.cancel();
+    if (synth.speaking || synth.pending) synth.cancel(); // cancel() right before speak() drops the line on iPhone
+    if (synth.paused) synth.resume();
+    if (!voices.length) loadVoices();
+    const id = ++seq;
     const u = new SpeechSynthesisUtterance(speakable(text));
     const v = current();
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
     u.rate = prefs.rate;
     u.pitch = prefs.pitch;
-    u.onstart = () => { speaking = true; pauseWake(); emit('speaking'); onStart && onStart(); };
-    u.onend = u.onerror = () => { speaking = false; emit('idle'); resumeWake(); onEnd && onEnd(); };
+    speaking = true; pauseWake();
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      if (id === seq) { clearInterval(watch); speaking = false; emit('idle'); resumeWake(); }
+      onEnd && onEnd();
+    };
+    u.onstart = () => { emit('speaking'); onStart && onStart(); };
+    u.onend = u.onerror = finish;
+    // safety net: some browsers never fire onend (or never start) — free the mic anyway
+    clearInterval(watch);
+    const t0 = Date.now();
+    watch = setInterval(() => { if (Date.now() - t0 > 2000 && !synth.speaking && !synth.pending) finish(); }, 1000);
     synth.speak(u);
   }
   function stopSpeaking() { if (synth) synth.cancel(); speaking = false; emit('idle'); }

@@ -1093,9 +1093,14 @@
   }
   setInterval(() => { if (document.body.classList.contains('engaged')) remindPop(Reminders.takeDue(Date.now())); }, 15000);
   // timers (chime) and water reminders
+  // one shared sound engine, woken by the first tap (iPhone blocks sound made before a tap,
+  // and a new engine per chime stayed asleep)
+  let audioCtx = null;
+  window.JarvisAudio = { resume() { try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state !== 'running') audioCtx.resume(); } catch {} } };
   function chime() {
     try {
-      const A = new (window.AudioContext || window.webkitAudioContext)();
+      window.JarvisAudio.resume();
+      const A = audioCtx;
       [0, 0.25, 0.5].forEach((d, i) => { const o = A.createOscillator(), g = A.createGain(); o.frequency.value = [880, 1175, 1568][i]; g.gain.setValueAtTime(0.0001, A.currentTime + d); g.gain.exponentialRampToValueAtTime(0.3, A.currentTime + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, A.currentTime + d + 0.35); o.connect(g).connect(A.destination); o.start(A.currentTime + d); o.stop(A.currentTime + d + 0.4); });
     } catch {}
   }
