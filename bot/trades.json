@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797201438255,
+ "heartbeat": 1797204750412,
  "check": {
-  "at": 1797016051289,
+  "at": 1797204750412,
   "ok": false,
-  "why": "prices are back"
+  "why": "no VWAP setup on this candle; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
  "days": {
   "2026-11-12": {
@@ -549,6 +549,17 @@
    },
    {
     "day": "2026-12-13",
+    "s": {
+     "break1": 0.125,
+     "fade3": -0.002,
+     "pull": -0.058,
+     "fade2": -0.025,
+     "classic": -0.558,
+     "lastcall": -0.036
+    }
+   },
+   {
+    "day": "2026-12-14",
     "s": {
      "break1": 0.125,
      "fade3": -0.002,
