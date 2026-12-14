@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797242777353,
+ "heartbeat": 1797243683896,
  "check": {
   "at": 1797233696958,
   "ok": true,
@@ -217,9 +217,9 @@
    "why": "sell: 15m candle closed below VWAP band 1 (3705.96), stop past VWAP 3717.92 · #1 VWAP band-1 breakout, scoring 0.12R a trade",
    "tags": [],
    "openedAt": 1797233696958,
-   "lastCheck": 1797242700000,
+   "lastCheck": 1797243600000,
    "worst": 3708.29,
-   "best": 3688.12
+   "best": 3683.35
   }
  },
  "learn": {
@@ -473,17 +473,6 @@
    },
    {
     "day": "2026-12-14",
-    "at": 1797238845405,
-    "strat": "fade2",
-    "sess": "london",
-    "dir": 1,
-    "tags": [],
-    "entry": 3695.49,
-    "sl": 3685.64,
-    "tp": 3715.19
-   },
-   {
-    "day": "2026-12-14",
     "at": 1797239150722,
     "strat": "classic",
     "sess": "london",
@@ -596,13 +585,13 @@
     "at": 1797208968280
    },
    "fade2": {
-    "n": 20.208,
-    "s": 0.433,
+    "n": 20.804,
+    "s": -0.576,
     "w": 6,
-    "l": 11,
+    "l": 12,
     "rw": 0,
     "rl": 0,
-    "at": 1797222249634
+    "at": 1797243683896
    },
    "classic": {
     "n": 23.071,
@@ -645,8 +634,8 @@
     "s": 4.886
    },
    "fade2|london": {
-    "n": 2.94,
-    "s": 0.061
+    "n": 3.881,
+    "s": -0.94
    },
    "break1|london": {
     "n": 10.764,
@@ -763,7 +752,7 @@
      "break1": 0.125,
      "fade3": -0.002,
      "pull": -0.094,
-     "fade2": 0.019,
+     "fade2": -0.024,
      "classic": -0.558,
      "lastcall": -0.036
     }
