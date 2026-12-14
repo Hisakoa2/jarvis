@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797261244138,
+ "heartbeat": 1797263696427,
  "check": {
   "at": 1797233696958,
   "ok": true,
@@ -205,7 +205,7 @@
   },
   "2026-12-14": {
    "id": "2026-12-14-S",
-   "status": "open",
+   "status": "closed",
    "strat": "break1",
    "sess": "asia",
    "dir": -1,
@@ -217,9 +217,20 @@
    "why": "sell: 15m candle closed below VWAP band 1 (3705.96), stop past VWAP 3717.92 · #1 VWAP band-1 breakout, scoring 0.12R a trade",
    "tags": [],
    "openedAt": 1797233696958,
-   "lastCheck": 1797261000000,
+   "lastCheck": 1797263100000,
    "worst": 3718.26,
-   "best": 3671.4
+   "best": 3665.235,
+   "exit": 3669.99,
+   "reason": "tp",
+   "closedAt": 1797263696427,
+   "result": 33.5,
+   "lesson": {
+    "win": true,
+    "reasons": [
+     "the breakout through band 1 followed through"
+    ],
+    "pending": false
+   }
   }
  },
  "learn": {
@@ -383,17 +394,6 @@
    },
    {
     "day": "2026-12-14",
-    "at": 1797234301188,
-    "strat": "break1",
-    "sess": "asia",
-    "dir": -1,
-    "tags": [],
-    "entry": 3703.17,
-    "sl": 3719.96,
-    "tp": 3669.6
-   },
-   {
-    "day": "2026-12-14",
     "at": 1797237940294,
     "strat": "break1",
     "sess": "london",
@@ -510,6 +510,14 @@
     "reasons": [
      "the breakout through band 1 followed through"
     ]
+   },
+   {
+    "at": 1797263696427,
+    "day": "2026-12-14",
+    "win": true,
+    "reasons": [
+     "the breakout through band 1 followed through"
+    ]
    }
   ],
   "seen": {
@@ -518,13 +526,13 @@
   },
   "strats": {
    "break1": {
-    "n": 30.9,
-    "s": 0.897,
-    "w": 19,
+    "n": 31.656,
+    "s": 4.821,
+    "w": 21,
     "l": 20,
-    "rw": 2,
+    "rw": 3,
     "rl": 1,
-    "at": 1797252753641
+    "at": 1797263696427
    },
    "fade3": {
     "n": 10.47,
@@ -590,8 +598,8 @@
     "s": 3.118
    },
    "break1|asia": {
-    "n": 3.881,
-    "s": 4.886
+    "n": 5.707,
+    "s": 8.652
    },
    "fade2|london": {
     "n": 4.803,
@@ -709,7 +717,7 @@
    {
     "day": "2026-12-14",
     "s": {
-     "break1": 0.026,
+     "break1": 0.139,
      "fade3": -0.002,
      "pull": -0.094,
      "fade2": -0.064,
