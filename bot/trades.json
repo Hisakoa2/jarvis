@@ -1,11 +1,12 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797263696427,
+ "heartbeat": 1797264005946,
  "check": {
-  "at": 1797233696958,
-  "ok": true,
-  "why": "took the trade"
+  "at": 1797264005946,
+  "ok": false,
+  "why": "could not reach OANDA",
+  "err": "HTTP 504"
  },
  "days": {
   "2026-11-12": {
