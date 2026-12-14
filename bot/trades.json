@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797257010743,
+ "heartbeat": 1797260325104,
  "check": {
   "at": 1797233696958,
   "ok": true,
@@ -217,7 +217,7 @@
    "why": "sell: 15m candle closed below VWAP band 1 (3705.96), stop past VWAP 3717.92 · #1 VWAP band-1 breakout, scoring 0.12R a trade",
    "tags": [],
    "openedAt": 1797233696958,
-   "lastCheck": 1797256800000,
+   "lastCheck": 1797260100000,
    "worst": 3718.26,
    "best": 3675.53
   }
