@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797278536390,
+ "heartbeat": 1797278840585,
  "check": {
   "at": 1797264319280,
   "ok": false,
@@ -555,6 +555,36 @@
     "entry": 3660.58,
     "sl": 3684.51,
     "tp": 3611.8
+   },
+   {
+    "day": "2026-12-14",
+    "at": 1797278840585,
+    "strat": "break1",
+    "sess": "ny_pm",
+    "dir": -1,
+    "tags": [],
+    "entry": 3664.44,
+    "sl": 3703.19,
+    "tp": 3586.93
+   },
+   {
+    "day": "2026-12-14",
+    "at": 1797278840585,
+    "strat": "classic",
+    "sess": "ny_pm",
+    "dir": -1,
+    "tags": [
+     "bias_with",
+     "h4_agree",
+     "d_agree",
+     "room_tight",
+     "timing_bad",
+     "sess:ny_pm",
+     "dir:sell"
+    ],
+    "entry": 3664.44,
+    "sl": 3684.35,
+    "tp": 3621.74
    }
   ],
   "log": [
@@ -807,10 +837,10 @@
    }
   ],
   "acted": {
-   "classic_shadow": 499243,
+   "classic_shadow": 499244,
    "fade2": 1797271200000,
    "pull": 1797253200000,
-   "break1": 1797273900000,
+   "break1": 1797277500000,
    "fade3": 1796980500000
   }
  },
