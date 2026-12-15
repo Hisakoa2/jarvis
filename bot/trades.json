@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797342521438,
+ "heartbeat": 1797343129238,
  "check": {
   "at": 1797318977296,
   "ok": true,
@@ -234,7 +234,7 @@
   },
   "2026-12-15": {
    "id": "2026-12-15-B",
-   "status": "open",
+   "status": "closed",
    "strat": "break1",
    "sess": "asia",
    "dir": 1,
@@ -246,9 +246,21 @@
    "why": "buy: 15m candle closed above VWAP band 1 (3695.72), stop past VWAP 3683.04 · #1 VWAP band-1 breakout, scoring 0.14R a trade",
    "tags": [],
    "openedAt": 1797318977296,
-   "lastCheck": 1797342300000,
-   "worst": 3685.53,
-   "best": 3712.835
+   "lastCheck": 1797342600000,
+   "worst": 3675.97,
+   "best": 3712.835,
+   "exit": 3680.83,
+   "reason": "stop",
+   "closedAt": 1797343129238,
+   "result": -28.17,
+   "lesson": {
+    "win": false,
+    "reasons": [
+     "the band-1 breakout never followed through (fake breakout)",
+     "it never really went our way (entry or direction was off)"
+    ],
+    "pending": true
+   }
   }
  },
  "learn": {
@@ -394,61 +406,6 @@
     "entry": 3701.62,
     "sl": 3724.2,
     "tp": 3656.05
-   },
-   {
-    "day": "2026-12-15",
-    "at": 1797319884553,
-    "strat": "break1",
-    "sess": "asia",
-    "dir": 1,
-    "tags": [],
-    "entry": 3707.61,
-    "sl": 3681.16,
-    "tp": 3760.51
-   },
-   {
-    "day": "2026-12-15",
-    "at": 1797323502913,
-    "strat": "break1",
-    "sess": "london",
-    "dir": 1,
-    "tags": [],
-    "entry": 3708.21,
-    "sl": 3682.16,
-    "tp": 3760.3
-   },
-   {
-    "day": "2026-12-15",
-    "at": 1797328929992,
-    "strat": "break1",
-    "sess": "london",
-    "dir": 1,
-    "tags": [],
-    "entry": 3708.25,
-    "sl": 3683.29,
-    "tp": 3758.17
-   },
-   {
-    "day": "2026-12-15",
-    "at": 1797332564034,
-    "strat": "break1",
-    "sess": "london",
-    "dir": 1,
-    "tags": [],
-    "entry": 3703.19,
-    "sl": 3683.93,
-    "tp": 3741.7
-   },
-   {
-    "day": "2026-12-15",
-    "at": 1797337993963,
-    "strat": "break1",
-    "sess": "london",
-    "dir": 1,
-    "tags": [],
-    "entry": 3708.96,
-    "sl": 3684.7,
-    "tp": 3757.46
    }
   ],
   "log": [
@@ -492,6 +449,15 @@
     "reasons": [
      "the breakout through band 1 followed through"
     ]
+   },
+   {
+    "at": 1797343129238,
+    "day": "2026-12-15",
+    "win": false,
+    "reasons": [
+     "the band-1 breakout never followed through (fake breakout)",
+     "it never really went our way (entry or direction was off)"
+    ]
    }
   ],
   "seen": {
@@ -500,13 +466,13 @@
   },
   "strats": {
    "break1": {
-    "n": 34.394,
-    "s": 4.039,
+    "n": 36.176,
+    "s": -2.13,
     "w": 24,
-    "l": 25,
+    "l": 31,
     "rw": 3,
-    "rl": 1,
-    "at": 1797342521438
+    "rl": 2,
+    "at": 1797343129238
    },
    "fade3": {
     "n": 10.47,
@@ -572,16 +538,16 @@
     "s": 3.118
    },
    "break1|asia": {
-    "n": 5.707,
-    "s": 8.652
+    "n": 7.461,
+    "s": 6.329
    },
    "fade2|london": {
     "n": 4.803,
     "s": -1.921
    },
    "break1|london": {
-    "n": 13.811,
-    "s": -2.961
+    "n": 16.62,
+    "s": -6.613
    },
    "classic|ny_am": {
     "n": 7.461,
@@ -702,7 +668,7 @@
    {
     "day": "2026-12-15",
     "s": {
-     "break1": 0.108,
+     "break1": -0.054,
      "fade3": -0.002,
      "pull": -0.086,
      "fade2": -0.143,
