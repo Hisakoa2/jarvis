@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797319280989,
+ "heartbeat": 1797319884553,
  "check": {
   "at": 1797318977296,
   "ok": true,
@@ -246,7 +246,7 @@
    "why": "buy: 15m candle closed above VWAP band 1 (3695.72), stop past VWAP 3683.04 · #1 VWAP band-1 breakout, scoring 0.14R a trade",
    "tags": [],
    "openedAt": 1797318977296,
-   "lastCheck": 1797319200000,
+   "lastCheck": 1797319800000,
    "worst": 3703.4,
    "best": 3708.98
   }
@@ -413,6 +413,17 @@
     "entry": 3692.43,
     "sl": 3712.46,
     "tp": 3651.67
+   },
+   {
+    "day": "2026-12-15",
+    "at": 1797319884553,
+    "strat": "break1",
+    "sess": "asia",
+    "dir": 1,
+    "tags": [],
+    "entry": 3707.61,
+    "sl": 3681.16,
+    "tp": 3760.51
    }
   ],
   "log": [
@@ -679,7 +690,7 @@
    "classic_shadow": 499254,
    "fade2": 1797311700000,
    "pull": 1797299100000,
-   "break1": 1797318000000,
+   "break1": 1797318900000,
    "fade3": 1796980500000
   }
  },
