@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797353112985,
+ "heartbeat": 1797354021376,
  "check": {
   "at": 1797318977296,
   "ok": true,
@@ -259,7 +259,7 @@
      "the band-1 breakout never followed through (fake breakout)",
      "it never really went our way (entry or direction was off)"
     ],
-    "pending": true
+    "pending": false
    }
   }
  },
