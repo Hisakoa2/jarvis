@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797412006847,
+ "heartbeat": 1797412917666,
  "check": {
   "at": 1797405345766,
   "ok": true,
@@ -264,7 +264,7 @@
   },
   "2026-12-16": {
    "id": "2026-12-16-S",
-   "status": "open",
+   "status": "closed",
    "strat": "break1",
    "sess": "asia",
    "dir": -1,
@@ -276,61 +276,72 @@
    "why": "sell: 15m candle closed below VWAP band 1 (3680.69), stop past VWAP 3687.37 · #1 VWAP band-1 breakout, scoring -0.07R a trade",
    "tags": [],
    "openedAt": 1797405345766,
-   "lastCheck": 1797411900000,
+   "lastCheck": 1797412500000,
    "worst": 3687.09,
-   "best": 3659.975
+   "best": 3648.145,
+   "exit": 3651.2,
+   "reason": "tp",
+   "closedAt": 1797412917666,
+   "result": 25.56,
+   "lesson": {
+    "win": true,
+    "reasons": [
+     "the breakout through band 1 followed through"
+    ],
+    "pending": false
+   }
   }
  },
  "learn": {
   "v": 1,
   "tags": {
    "bias_with": {
-    "w": 1.133,
-    "l": 5.116,
-    "sw": 23,
+    "w": 2.265,
+    "l": 3.984,
+    "sw": 26,
     "sl": 74,
     "streak": -1,
-    "at": 1797357957667
+    "at": 1797412917666
    },
    "h4_agree": {
-    "w": 0.196,
-    "l": 6.041,
-    "sw": 17,
+    "w": 1.536,
+    "l": 4.704,
+    "sw": 20,
     "sl": 50,
     "streak": -1,
-    "at": 1797357957667
+    "at": 1797412917666
    },
    "d_agree": {
-    "w": 1.142,
-    "l": 5.108,
-    "sw": 23,
+    "w": 2.273,
+    "l": 3.977,
+    "sw": 26,
     "sl": 72,
     "streak": -1,
-    "at": 1797357957667
+    "at": 1797412917666
    },
    "room_tight": {
-    "w": 1.127,
-    "l": 5.117,
-    "sw": 22,
+    "w": 2.261,
+    "l": 3.985,
+    "sw": 25,
     "sl": 66,
     "streak": 0,
-    "at": 1797357957667
+    "at": 1797412917666
    },
    "sess:asia": {
-    "w": 0.868,
-    "l": 5.336,
-    "sw": 12,
+    "w": 2.059,
+    "l": 4.155,
+    "sw": 15,
     "sl": 47,
     "streak": 0,
-    "at": 1797357957667
+    "at": 1797412917666
    },
    "dir:sell": {
-    "w": 1.142,
-    "l": 5.108,
-    "sw": 23,
+    "w": 2.273,
+    "l": 3.977,
+    "sw": 26,
     "sl": 72,
     "streak": -1,
-    "at": 1797357957667
+    "at": 1797412917666
    },
    "flip_against": {
     "w": 0.535,
@@ -408,53 +419,6 @@
   "shadows": [
    {
     "day": "2026-12-16",
-    "at": 1797390262029,
-    "strat": "classic",
-    "sess": "asia",
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "sess:asia",
-     "dir:sell"
-    ],
-    "entry": 3691.08,
-    "sl": 3706.04,
-    "tp": 3653.92
-   },
-   {
-    "day": "2026-12-16",
-    "at": 1797392071590,
-    "strat": "pull",
-    "sess": "asia",
-    "dir": -1,
-    "tags": [],
-    "entry": 3681.13,
-    "sl": 3695.27,
-    "tp": 3652.84
-   },
-   {
-    "day": "2026-12-16",
-    "at": 1797393879633,
-    "strat": "classic",
-    "sess": "asia",
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "sess:asia",
-     "dir:sell"
-    ],
-    "entry": 3688.09,
-    "sl": 3703.35,
-    "tp": 3653.9
-   },
-   {
-    "day": "2026-12-16",
     "at": 1797397495697,
     "strat": "classic",
     "sess": "asia",
@@ -470,35 +434,6 @@
     "entry": 3684.19,
     "sl": 3702.84,
     "tp": 3641.63
-   },
-   {
-    "day": "2026-12-16",
-    "at": 1797400211237,
-    "strat": "pull",
-    "sess": "asia",
-    "dir": -1,
-    "tags": [],
-    "entry": 3680.61,
-    "sl": 3695.53,
-    "tp": 3650.76
-   },
-   {
-    "day": "2026-12-16",
-    "at": 1797401117036,
-    "strat": "classic",
-    "sess": "asia",
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "sess:asia",
-     "dir:sell"
-    ],
-    "entry": 3680.62,
-    "sl": 3693.42,
-    "tp": 3653.83
    },
    {
     "day": "2026-12-16",
@@ -627,21 +562,29 @@
      "the band-1 breakout never followed through (fake breakout)",
      "it never really went our way (entry or direction was off)"
     ]
+   },
+   {
+    "at": 1797412917666,
+    "day": "2026-12-16",
+    "win": true,
+    "reasons": [
+     "the breakout through band 1 followed through"
+    ]
    }
   ],
   "seen": {
    "real": 1,
-   "shadow": 97
+   "shadow": 100
   },
   "strats": {
    "break1": {
-    "n": 36.989,
-    "s": -2.843,
-    "w": 24,
+    "n": 37.249,
+    "s": -0.786,
+    "w": 25,
     "l": 34,
-    "rw": 3,
+    "rw": 4,
     "rl": 2,
-    "at": 1797371552668
+    "at": 1797412917666
    },
    "fade3": {
     "n": 10.47,
@@ -653,13 +596,13 @@
     "at": 1796989738139
    },
    "pull": {
-    "n": 26.623,
-    "s": -0.967,
-    "w": 9,
+    "n": 27.549,
+    "s": 3.033,
+    "w": 11,
     "l": 20,
     "rw": 0,
     "rl": 0,
-    "at": 1797412006847
+    "at": 1797412917666
    },
    "fade2": {
     "n": 27.549,
@@ -671,13 +614,13 @@
     "at": 1797412006847
    },
    "classic": {
-    "n": 34.075,
-    "s": -8.658,
-    "w": 10,
+    "n": 35.012,
+    "s": -1.474,
+    "w": 13,
     "l": 38,
     "rw": 0,
     "rl": 0,
-    "at": 1797357957667
+    "at": 1797412917666
    },
    "lastcall": {
     "n": 8,
@@ -691,24 +634,24 @@
   },
   "combos": {
    "classic|asia": {
-    "n": 20.43,
-    "s": -6.371
+    "n": 22.169,
+    "s": 0.678
    },
    "fade2|asia": {
     "n": 14.535,
     "s": -3.958
    },
    "pull|asia": {
-    "n": 13.072,
-    "s": -4.777
+    "n": 14.535,
+    "s": -0.627
    },
    "pull|london": {
     "n": 5.707,
     "s": 3.118
    },
    "break1|asia": {
-    "n": 7.461,
-    "s": 6.329
+    "n": 8.312,
+    "s": 8.202
    },
    "fade2|london": {
     "n": 4.803,
@@ -848,11 +791,11 @@
    {
     "day": "2026-12-16",
     "s": {
-     "break1": -0.071,
+     "break1": -0.02,
      "fade3": -0.002,
-     "pull": -0.033,
+     "pull": 0.099,
      "fade2": -0.133,
-     "classic": -0.234,
+     "classic": -0.039,
      "lastcall": -0.036
     }
    }
