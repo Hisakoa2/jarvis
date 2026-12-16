@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797392071590,
+ "heartbeat": 1797393879633,
  "check": {
-  "at": 1797392071590,
+  "at": 1797393879633,
   "ok": false,
-  "why": "VWAP pullback with the trend fired but isn't leading yet; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
+  "why": "no VWAP setup on this candle; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
  "days": {
   "2026-11-12": {
@@ -449,6 +449,24 @@
     "entry": 3681.13,
     "sl": 3695.27,
     "tp": 3652.84
+   },
+   {
+    "day": "2026-12-16",
+    "at": 1797393879633,
+    "strat": "classic",
+    "sess": "asia",
+    "dir": -1,
+    "tags": [
+     "bias_with",
+     "h4_agree",
+     "d_agree",
+     "room_tight",
+     "sess:asia",
+     "dir:sell"
+    ],
+    "entry": 3688.09,
+    "sl": 3703.35,
+    "tp": 3653.9
    }
   ],
   "log": [
@@ -732,7 +750,7 @@
    }
   ],
   "acted": {
-   "classic_shadow": 499275,
+   "classic_shadow": 499276,
    "fade2": 1797387300000,
    "pull": 1797390900000,
    "break1": 1797362100000,
