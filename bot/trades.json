@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797384212458,
+ "heartbeat": 1797384816580,
  "check": {
-  "at": 1797384212458,
+  "at": 1797384816580,
   "ok": false,
-  "why": "band-2 reversal, VWAP pullback with the trend fired but aren't leading yet; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
+  "why": "VWAP pullback with the trend fired but isn't leading yet; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
  "days": {
   "2026-11-12": {
@@ -390,17 +390,6 @@
   "shadows": [
    {
     "day": "2026-12-16",
-    "at": 1797381195627,
-    "strat": "fade2",
-    "sess": "asia",
-    "dir": 1,
-    "tags": [],
-    "entry": 3697.95,
-    "sl": 3684.48,
-    "tp": 3724.87
-   },
-   {
-    "day": "2026-12-16",
     "at": 1797383909769,
     "strat": "fade2",
     "sess": "asia",
@@ -507,13 +496,13 @@
     "at": 1797384212458
    },
    "fade2": {
-    "n": 25.659,
-    "s": -3.443,
+    "n": 26.146,
+    "s": -4.374,
     "w": 9,
-    "l": 18,
+    "l": 19,
     "rw": 0,
     "rl": 0,
-    "at": 1797371552668
+    "at": 1797384816580
    },
    "classic": {
     "n": 34.075,
@@ -540,8 +529,8 @@
     "s": -6.371
    },
    "fade2|asia": {
-    "n": 11.549,
-    "s": -3.336
+    "n": 12.318,
+    "s": -4.269
    },
    "pull|asia": {
     "n": 11.549,
@@ -696,7 +685,7 @@
      "break1": -0.071,
      "fade3": -0.002,
      "pull": -0.179,
-     "fade2": -0.12,
+     "fade2": -0.15,
      "classic": -0.234,
      "lastcall": -0.036
     }
