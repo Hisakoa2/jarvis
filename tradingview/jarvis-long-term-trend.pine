@@ -1,0 +1,179 @@
+//@version=6
+// JARVIS LONG-TERM TREND — the same rules JARVIS's long-term paper account trades (public/trend.js).
+// Use it on a 4-HOUR XAUUSD chart. It draws a long/short position box for every setup it would take:
+//   green = entry → target, red = entry → stop. The dashed line is the stop as JARVIS trails it.
+// Rules: daily trend (50/200 EMA + swings) → 4H agrees → pullback into the last leg (0.5-0.705 best)
+//        → a 4H candle closes back with the trend → score 0-10, only 7+ shown. Target = next big level at 3:1+.
+// News: TradingView can't read the economic calendar, so the news point is assumed — check the calendar yourself.
+indicator("JARVIS Long-Term Trend", overlay = true, max_boxes_count = 500, max_lines_count = 500, max_labels_count = 500, max_bars_back = 300)
+
+minScore = input.float(7.0, "Minimum score (0-10)", minval = 0, maxval = 10, step = 0.5)
+minRR    = input.float(3.0, "Minimum reward:risk", minval = 1, step = 0.5)
+maxDays  = input.int(21, "Give up after (days)", minval = 1)
+usdSym   = input.symbol("OANDA:EURUSD", "Dollar gauge (EUR/USD)")
+showWhy  = input.bool(true, "Show the score label")
+manage   = input.bool(true, "Trail the stop like JARVIS (break-even at 1.5R, trail from 2R)")
+
+// ---- daily (closed candles only — no repainting) ----
+dStruct() =>
+    var float h1 = na
+    var float h2 = na
+    var float l1 = na
+    var float l2 = na
+    ph = ta.pivothigh(high, 3, 3)
+    pl = ta.pivotlow(low, 3, 3)
+    if not na(ph)
+        h1 := h2
+        h2 := ph
+    if not na(pl)
+        l1 := l2
+        l2 := pl
+    na(h1) or na(l1) ? 0 : h2 > h1 and l2 > l1 ? 1 : h2 < h1 and l2 < l1 ? -1 : 0
+// everything is taken from YESTERDAY's closed daily candle ([1] + lookahead_on = no repainting)
+dPack() =>
+    s = dStruct()
+    e50 = ta.ema(close, 50)
+    e200 = ta.ema(close, 200)
+    a = ta.atr(14)
+    ph = ta.pivothigh(high, 3, 3)
+    pl = ta.pivotlow(low, 3, 3)
+    [close[1], e50[1], e200[1], s[1], a[1], ph[1], pl[1]]
+ePack() =>
+    e = ta.ema(close, 20)
+    [close[1], e[1], e[6]]
+[dC, d50, d200, dS, dAtr, dPH, dPL] = request.security(syminfo.tickerid, "D", dPack(), lookahead = barmerge.lookahead_on)
+[eC, e20, e20b] = request.security(usdSym, "D", ePack(), lookahead = barmerge.lookahead_on)
+
+// daily swing levels (for targets)
+var dHighs = array.new_float()
+var dLows = array.new_float()
+newDay = ta.change(time("D")) != 0
+if newDay and not na(dPH)
+    array.push(dHighs, dPH)
+    if array.size(dHighs) > 60
+        array.shift(dHighs)
+if newDay and not na(dPL)
+    array.push(dLows, dPL)
+    if array.size(dLows) > 60
+        array.shift(dLows)
+
+// ---- 4-hour (chart) ----
+h50 = ta.ema(close, 50)
+h200 = ta.ema(close, 200)
+hAtr = ta.atr(14)
+pivL = ta.pivotlow(low, 2, 2)
+pivH = ta.pivothigh(high, 2, 2)
+var float lastPL = na
+var float lastPH = na
+if not na(pivL)
+    lastPL := pivL
+if not na(pivH)
+    lastPH := pivH
+
+// ---- the running trade ----
+var int   tDir = 0
+var float tEntry = na
+var float tSL = na
+var float tTP = na
+var float tRisk = na
+var int   tTime = na
+var box   bWin = na
+var box   bLoss = na
+var line  lStop = na
+var label lInfo = na
+
+closeTrade(float px, string why) =>
+    r = (px - tEntry) * tDir / tRisk
+    label.new(bar_index, px, why + " " + (r >= 0 ? "+" : "") + str.tostring(r, "#.##") + "R", style = tDir > 0 ? label.style_label_down : label.style_label_up, color = r >= 0 ? color.new(color.teal, 10) : color.new(color.red, 10), textcolor = color.white, size = size.small)
+
+if tDir != 0 and barstate.isconfirmed
+    box.set_right(bWin, bar_index)
+    box.set_right(bLoss, bar_index)
+    line.set_x2(lStop, bar_index)
+    hitS = tDir > 0 ? low <= tSL : high >= tSL
+    hitT = tDir > 0 ? high >= tTP : low <= tTP
+    old = time - tTime > maxDays * 86400000
+    if hitS or hitT or old
+        closeTrade(hitS ? tSL : hitT ? tTP : close, hitS ? ((tSL - tEntry) * tDir >= 0 ? "TRAIL" : "SL") : hitT ? "TP" : "21D")
+        tDir := 0
+    else if manage
+        R = (close - tEntry) * tDir / tRisk
+        nsl = tSL
+        if R >= 1.5 and (nsl - tEntry) * tDir < 0
+            nsl := tEntry
+        piv = tDir > 0 ? lastPL : lastPH
+        if R >= 2 and not na(piv)
+            cand = piv - tDir * 0.3 * hAtr
+            if (cand - nsl) * tDir > 0 and (cand - tEntry) * tDir > 0 and (close - cand) * tDir > 0
+                nsl := cand
+        if nsl != tSL
+            tSL := nsl
+            lStop := line.new(bar_index, tSL, bar_index, tSL, color = color.new(color.orange, 0), style = line.style_dashed, width = 1)
+
+// ---- look for a new trade (once per closed 4H candle, nothing open) ----
+look = 40
+dir = dC > d50 and d50 > d200 ? 1 : dC < d50 and d50 < d200 ? -1 : 0
+if tDir == 0 and barstate.isconfirmed and dir != 0 and bar_index > 300 and (h50 > h200 ? 1 : h50 < h200 ? -1 : 0) == dir
+    // the last leg: extreme over the last 40 candles (offsets: 0 = this candle)
+    extO = look - 1
+    for o = look - 1 to 0
+        if dir > 0 ? high[o] > high[extO] : low[o] < low[extO]
+            extO := o
+    if extO >= 2
+        stO = extO + look
+        for o = extO + look to extO + 1
+            if dir > 0 ? low[o] < low[stO] : high[o] > high[stO]
+                stO := o
+        pbO = extO - 1
+        for o = extO - 1 to 0
+            if dir > 0 ? low[o] < low[pbO] : high[o] > high[pbO]
+                pbO := o
+        top  = dir > 0 ? high[extO] : low[extO]
+        base = dir > 0 ? low[stO] : high[stO]
+        pbPx = dir > 0 ? low[pbO] : high[pbO]
+        leg = math.abs(top - base)
+        depth = leg > 0 ? math.abs(top - pbPx) / leg : 0.0
+        turned = dir > 0 ? close > high[1] and close > open : close < low[1] and close < open
+        if leg > 0 and depth >= 0.3 and depth <= 0.85 and pbO <= 8 and turned
+            rng = high - low
+            strong = rng > 0 and (dir > 0 ? (close - low) / rng : (high - close) / rng) >= 0.7 and math.abs(close - open) >= 0.5 * hAtr
+            golden = depth >= 0.5 and depth <= 0.705
+            usd = eC > e20 and e20 > e20b ? 1 : eC < e20 and e20 < e20b ? -1 : 0
+            score = 1.5 + (dS == dir ? 2.0 : 0.0) + 1.5 + (golden ? 1.5 : depth >= 0.382 and depth <= 0.786 ? 0.75 : 0.25) + (strong ? 1.0 : 0.5) + (usd == dir ? 1.5 : usd == 0 ? 0.75 : 0.0) + 1.0
+            entry = close
+            sl = pbPx - dir * 0.3 * hAtr
+            risk = (entry - sl) * dir
+            if risk > 0 and risk <= 1.5 * dAtr and score >= minScore
+                // target: first big level (leg extreme, daily swing, round $50) paying minRR or more, within 8R
+                float best = na
+                cands = array.from(top)
+                src = dir > 0 ? dHighs : dLows
+                if array.size(src) > 0
+                    for i = 0 to array.size(src) - 1
+                        array.push(cands, array.get(src, i))
+                for k = 1 to 12
+                    array.push(cands, (dir > 0 ? math.ceil(entry / 50) + k : math.floor(entry / 50) - k) * 50)
+                for i = 0 to array.size(cands) - 1
+                    p = array.get(cands, i)
+                    if (p - entry) * dir >= minRR * risk and (na(best) or (p - best) * dir < 0)
+                        best := p
+                tp = not na(best) and (best - entry) * dir <= 8 * risk ? best : entry + dir * math.max(minRR, 4) * risk
+                rr = (tp - entry) * dir / risk
+                tDir := dir
+                tEntry := entry
+                tSL := sl
+                tTP := tp
+                tRisk := risk
+                tTime := time
+                bWin := box.new(bar_index, tp, bar_index + 1, entry, border_color = color.new(color.teal, 40), bgcolor = color.new(color.teal, 82))
+                bLoss := box.new(bar_index, entry, bar_index + 1, sl, border_color = color.new(color.red, 40), bgcolor = color.new(color.red, 82))
+                lStop := line.new(bar_index, sl, bar_index + 1, sl, color = color.new(color.orange, 0), style = line.style_dashed, width = 1)
+                if showWhy
+                    lInfo := label.new(bar_index, tp, (dir > 0 ? "JARVIS LONG" : "JARVIS SHORT") + "  " + str.tostring(score, "#.#") + "/10\n1:" + str.tostring(rr, "#.#") + "  pullback " + str.tostring(depth, "0.000") + (golden ? " (golden)" : "") + "\nentry " + str.tostring(entry, "#.##") + "  SL " + str.tostring(sl, "#.##") + "  TP " + str.tostring(tp, "#.##") + "\nnews: check the calendar", style = dir > 0 ? label.style_label_down : label.style_label_up, color = color.new(dir > 0 ? color.teal : color.maroon, 15), textcolor = color.white, size = size.small)
+                alert((dir > 0 ? "JARVIS long-term LONG " : "JARVIS long-term SHORT ") + syminfo.ticker + " @ " + str.tostring(entry, "#.##") + " SL " + str.tostring(sl, "#.##") + " TP " + str.tostring(tp, "#.##") + " (1:" + str.tostring(rr, "#.#") + ", score " + str.tostring(score, "#.#") + ")", alert.freq_once_per_bar_close)
+
+// ---- status corner ----
+var table tb = table.new(position.top_right, 1, 2, bgcolor = color.new(color.black, 30), border_width = 0)
+if barstate.islast
+    table.cell(tb, 0, 0, "JARVIS LONG-TERM · daily " + (dir > 0 ? "UP" : dir < 0 ? "DOWN" : "MIXED") + (tDir != 0 ? " · in a " + (tDir > 0 ? "LONG" : "SHORT") : " · waiting"), text_color = color.white, text_size = size.small)
+    table.cell(tb, 0, 1, timeframe.period == "240" ? "4-hour chart ✓" : "⚠ use the 4-hour chart", text_color = timeframe.period == "240" ? color.gray : color.orange, text_size = size.small)

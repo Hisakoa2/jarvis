@@ -28,7 +28,7 @@ function writeState(s) { fs.mkdirSync(path.dirname(STATE), { recursive: true });
 (async () => {
   const prev = readState();
   // also save straight away when the price feed goes down or comes back, so the app can show it
-  const core = (s) => JSON.stringify({ e: s.enabled, d: s.days, l: s.learn && { t: s.learn.tags, n: s.learn.shadows.length, s: s.learn.strats }, down: !!(s.check && /^could not reach/.test(s.check.why || '')) }, (k, v) => (k === 'lastCheck' || k === 'worst' || k === 'best' ? undefined : v));
+  const core = (s) => JSON.stringify({ e: s.enabled, d: s.days, l: s.learn && { t: s.learn.tags, n: s.learn.shadows.length, s: s.learn.strats }, down: !!(s.check && /^could not reach/.test(s.check.why || '')), tr: s.trend && { o: s.trend.open && [s.trend.open.sl, s.trend.open.status], h: (s.trend.history || []).length, w: s.trend.check && s.trend.check.why } }, (k, v) => (k === 'lastCheck' || k === 'worst' || k === 'best' ? undefined : v));
   const prevCore = core(prev);
   const key = process.env.OANDA_API_KEY, account = process.env.OANDA_ACCOUNT_ID, env = process.env.OANDA_ENV || 'practice';
   if (!key || !account) {
@@ -45,8 +45,8 @@ function writeState(s) { fs.mkdirSync(path.dirname(STATE), { recursive: true });
     fetch: (url, opts) => fetch(/^https?:/.test(url) ? url : PAGES + url, opts),
   };
   vm.createContext(sb);
-  for (const f of ['sessions.js', 'bias-rules.js', 'data.js', 'news.js', 'lexicon.js', 'vwap.js', 'learn.js', 'brain.js']) vm.runInContext(fs.readFileSync(path.join(PUB, f), 'utf8'), sb, { filename: f });
-  const { Sessions, Data, News, Brain, Learn, Playbook } = vm.runInContext('({ Sessions, Data, News, Brain, Learn, Playbook })', sb);
+  for (const f of ['sessions.js', 'bias-rules.js', 'data.js', 'news.js', 'lexicon.js', 'vwap.js', 'learn.js', 'brain.js', 'trend.js']) vm.runInContext(fs.readFileSync(path.join(PUB, f), 'utf8'), sb, { filename: f });
+  const { Sessions, Data, News, Brain, Learn, Playbook, Trend } = vm.runInContext('({ Sessions, Data, News, Brain, Learn, Playbook, Trend })', sb);
   const sessions = JSON.parse(fs.readFileSync(path.join(PUB, 'config', 'sessions.json'), 'utf8'));
 
   const now = Date.now();
@@ -175,6 +175,55 @@ function writeState(s) { fs.mkdirSync(path.dirname(STATE), { recursive: true });
     }
   }
   Playbook.snapshot(L, day);
+
+  // ---- v26: LONG-TERM trend trader — its own paper account, separate from the day trade above ----
+  try { await longTerm(); } catch (e) { console.log('Long-term check failed:', e.message); }
+  async function longTerm() {
+    const T = st.trend = st.trend || { open: null, history: [], check: null, lastBar: 0 };
+    const H4 = await Data.bars('H4', 300);
+    // 1. the running trade: stop / target on 5-minute candles, then trail the stop, then the 21-day limit
+    const o = T.open;
+    if (o) {
+      let cs = [];
+      try { cs = await Data.candlesSince(o.lastCheck || o.openedAt); } catch {}
+      for (const c of cs) {
+        if (c.t + 300e3 <= (o.lastCheck || o.openedAt)) continue;
+        const adv = o.dir > 0 ? c.bl : c.ah, fav = o.dir > 0 ? c.bh : c.al;
+        o.worst = o.worst == null ? adv : o.dir > 0 ? Math.min(o.worst, adv) : Math.max(o.worst, adv);
+        o.best = o.best == null ? fav : o.dir > 0 ? Math.max(o.best, fav) : Math.min(o.best, fav);
+        if (o.dir > 0) { if (c.bl <= o.sl) { o.exit = o.sl; o.reason = o.sl >= o.entry ? 'stop_profit' : 'stop'; } else if (c.bh >= o.tp) { o.exit = o.tp; o.reason = 'tp'; } }
+        else { if (c.ah >= o.sl) { o.exit = o.sl; o.reason = o.sl <= o.entry ? 'stop_profit' : 'stop'; } else if (c.al <= o.tp) { o.exit = o.tp; o.reason = 'tp'; } }
+        if (o.exit != null) { o.closedAt = Math.min(c.t + 300e3, now); break; }
+        o.lastCheck = c.t;
+      }
+      const px = o.dir > 0 ? g.price.bid : g.price.ask;
+      if (o.exit == null && Trend.expired(o, now)) { o.exit = px; o.reason = 'session_end'; o.closedAt = now; }
+      if (o.exit == null) {
+        const nsl = Trend.trail(o, H4, px);
+        if (nsl !== o.sl) { console.log(`Long-term stop moved ${o.sl} → ${nsl}`); notes.push({ tag: `lt-sl-${o.id}`, title: '🛡️ Long-term stop moved', body: `Stop now ${nsl}${(nsl - o.entry) * o.dir >= 0 ? ' — the trade is risk-free' : ''}.` }); o.sl = nsl; }
+      } else {
+        o.status = 'closed'; o.exit = r2(o.exit);
+        o.result = r2((o.exit - o.entry) * o.dir); o.usd = r2(o.result * o.units); o.R = r2(o.result / o.risk0);
+        T.history.unshift(o); T.history = T.history.slice(0, 50); T.open = null;
+        console.log(`Long-term trade closed (${o.reason}): ${o.R}R, $${o.usd}`);
+        notes.push({ tag: `lt-close-${o.id}`, title: `${o.usd >= 0 ? '✅' : '❌'} Long-term ${side(o.dir)} closed`, body: `${o.reason === 'tp' ? 'Target hit' : o.reason === 'session_end' ? '21-day limit' : 'Stopped'} @ ${o.exit} · ${o.usd >= 0 ? '+' : '−'}$${Math.abs(o.usd)} (${o.R}R).` });
+      }
+    }
+    // 2. a new trade — checked once per closed 4-hour candle, only when nothing is open
+    const last = H4.filter((c) => c.complete !== false).pop();
+    if (T.open || !last || last.time === T.lastBar || !g.price.tradeable) return;
+    T.lastBar = last.time;
+    let D = [], eur = [];
+    try { D = await Data.bars('D', 300); } catch {}
+    try { eur = await Data.bars('D', 60, 'EUR_USD'); } catch (e) { console.log('EUR/USD not available:', e.message); }
+    const a = Trend.analyze({ D, H4, eur, events: News.all(), price: g.price, now });
+    T.check = { at: now, ok: a.ok, why: a.why, score: a.score || 0, dir: a.dir || 0 };
+    console.log(`Long-term check: ${a.why}`);
+    if (!a.ok) return;
+    const id = `LT-${new Intl.DateTimeFormat('en-CA', { timeZone: NY }).format(new Date(now))}-${a.dir > 0 ? 'B' : 'S'}`;
+    T.open = { id, status: 'open', dir: a.dir, entry: a.entry, sl: a.sl, sl0: a.sl, tp: a.tp, risk0: a.risk, rr: a.rr, units: a.units, score: a.score, why: a.why, parts: a.parts, openedAt: now, lastCheck: now };
+    notes.push({ tag: `lt-open-${id}`, title: `🧭 Long-term ${side(a.dir)} taken`, body: `${side(a.dir)} gold @ ${a.entry} · SL ${a.sl} · TP ${a.tp} (1:${a.rr}) · ${a.units} oz ≈ $${Math.round(a.units * a.risk)} risk. Score ${a.score}/10.` });
+  }
 
   // keep the last 60 trading days
   const ks = Object.keys(st.days).sort(); while (ks.length > 60) delete st.days[ks.shift()];

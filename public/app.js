@@ -475,12 +475,14 @@
   function renderPaper() {
     const box = $('paper');
     if (!box) return;
+    const tk = $('ticket'); if (tk) tk.style.display = Accounts.view() === 'day' ? '' : 'none';
+    if (Accounts.view() === 'trend') { renderTrendAcct(box); return; }
     const bid = gold && gold.price.bid, ask = gold && gold.price.ask;
     const S = Paper.stats(bid, ask);
     $('paperTag').textContent = '$' + Math.round(S.equity).toLocaleString('en-US');
     const pos = Paper.positions(), ord = Paper.orders(), hist = Paper.history().slice(0, 6);
     const pl = (n) => `<span class="${n >= 0 ? 'up' : 'down'}">${money2(n)}</span>`;
-    box.innerHTML =
+    box.innerHTML = acctTabs() +
       `<div class="paper-stats"><div><span>BALANCE</span><b>$${S.balance.toLocaleString('en-US', { maximumFractionDigits: 2 })}</b></div>` +
       `<div><span>EQUITY</span><b>$${S.equity.toLocaleString('en-US', { maximumFractionDigits: 2 })}</b></div>` +
       `<div><span>OPEN P/L</span><b>${pl(S.openPL)}</b></div>` +
@@ -498,6 +500,35 @@
       (ord.length ? ord.map((o) => `<div class="paper-pos order ${o.side > 0 ? 'buy' : 'sell'}"><div class="paper-row"><b>${o.side > 0 ? 'BUY' : 'SELL'} ${o.type.toUpperCase()}</b> ${o.units} @ ${o.entry.toFixed(2)} <span class="paper-pl dim">PENDING</span></div><div class="paper-row"><span class="paper-lv">SL ${o.sl != null ? o.sl.toFixed(2) : '—'} · TP ${o.tp != null ? o.tp.toFixed(2) : '—'}</span><span class="paper-acts"><button type="button" class="ghost-btn paper-close" data-edit="${o.id}">EDIT</button><button type="button" class="ghost-btn paper-close danger" data-cancel="${o.id}">CANCEL</button></span></div></div>`).join('') : '') +
       (hist.length ? `<div class="paper-hist">${hist.map((h) => `<span class="${h.bot ? 'bot' : ''}" title="${h.side > 0 ? 'Buy' : 'Sell'} ${h.units} @ ${h.entry.toFixed(2)} → ${h.exit.toFixed(2)}, opened ${new Date(h.openedAt || h.closedAt).toLocaleString('en-US', { timeZone: 'America/New_York' })} ET${h.bot ? ' — JARVIS' : ''}">${h.bot ? 'J·' : ''}${h.side > 0 ? 'B' : 'S'} ${h.reason === 'tp' ? 'TP' : h.reason === 'manual' ? '✕' : h.reason === 'partial' ? '½' : h.reason === 'session_end' ? 'END' : 'SL'} ${pl(h.pl)}</span>`).join('')}</div>` : '') +
       botLine();
+  }
+  // v26: one paper account per JARVIS algorithm — tabs on top of the paper panel and the calendar
+  function acctTabs() { return `<div class="acct-tabs">${Accounts.LIST.map((a) => `<button type="button" class="acct-tab${a.key === Accounts.view() ? ' on' : ''}" data-acct="${a.key}" title="${a.long}">${a.name}</button>`).join('')}</div>`; }
+  // The long-term account: read-only here, the cloud trader opens, trails and closes it
+  function renderTrendAcct(box) {
+    const P = PaperTrend, bid = gold && gold.price.bid, ask = gold && gold.price.ask;
+    const S = P.stats(bid, ask), pos = P.positions(), hist = P.history().slice(0, 8);
+    $('paperTag').textContent = '$' + Math.round(S.equity).toLocaleString('en-US');
+    const pl = (n) => `<span class="${n >= 0 ? 'up' : 'down'}">${money2(n)}</span>`;
+    const ci = typeof Life !== 'undefined' && Life.cloudInfo ? Life.cloudInfo() : null;
+    const ck = ci && ci.data && ci.data.trend && ci.data.trend.check;
+    box.innerHTML = acctTabs() +
+      `<div class="paper-stats"><div><span>BALANCE</span><b>$${S.balance.toLocaleString('en-US', { maximumFractionDigits: 2 })}</b></div>` +
+      `<div><span>EQUITY</span><b>$${S.equity.toLocaleString('en-US', { maximumFractionDigits: 2 })}</b></div>` +
+      `<div><span>OPEN P/L</span><b>${pl(S.openPL)}</b></div>` +
+      `<div><span>WIN RATE</span><b>${S.winRate != null ? S.winRate + '%' : '—'}</b><small>${S.wins}W · ${S.losses}L</small></div></div>` +
+      (pos.length ? pos.map((p) => {
+        const px = gold ? P.closePx(p, bid, ask) : p.entry, v = P.pnlAt(p, px);
+        const slD = (p.entry - p.sl) * p.side, tpD = (p.tp - p.entry) * p.side;
+        const f = gold ? Math.max(0, Math.min(1, (px - p.sl) / (p.tp - p.sl))) : 0;
+        const held = Math.max(0, Math.floor((Date.now() - p.openedAt) / 86400e3));
+        return `<div class="paper-pos ${p.side > 0 ? 'buy' : 'sell'} bot"><div class="paper-row"><span class="bot-tag">LONG-TERM</span><b>${p.side > 0 ? 'BUY' : 'SELL'}</b> ${p.units} @ ${p.entry.toFixed(2)} <span class="paper-pl">${pl(v)}</span></div>` +
+          `<div class="paper-row paper-amts"><span>TP <b class="up">+$${Math.round(tpD * p.units).toLocaleString('en-US')}</b> · ${slD > 0 ? `SL <b class="down">−$${Math.round(slD * p.units).toLocaleString('en-US')}</b>` : `SL <b class="up">+$${Math.round(-slD * p.units).toLocaleString('en-US')} locked</b>`}${slD > 0 ? ` · <b>1:${Math.round(tpD / slD * 10) / 10}</b>` : ''}</span><span class="dim">day ${held + 1} of 21</span></div>` +
+          `<div class="paper-row"><span class="paper-lv">SL ${p.sl.toFixed(2)} · TP ${p.tp.toFixed(2)}</span><span class="dim small">managed by the cloud</span></div>` +
+          `<div class="paper-prog"><i style="left:${(f * 100).toFixed(1)}%"></i><span>SL ${p.sl.toFixed(2)}</span><span>TP ${p.tp.toFixed(2)}</span></div>` +
+          (p.note ? `<div class="dim small">${esc(p.note)}</div>` : '') + `</div>`;
+      }).join('') : `<div class="dim small paper-empty">No long-term trade open. JARVIS only takes trend trades that score 7/10 or more, aim for 3:1 or better and risk about $100 — a few a month at most.</div>`) +
+      (hist.length ? `<div class="paper-hist">${hist.map((h) => `<span class="bot" title="${h.side > 0 ? 'Buy' : 'Sell'} ${h.units} @ ${h.entry.toFixed(2)} → ${h.exit.toFixed(2)}">${h.side > 0 ? 'B' : 'S'} ${h.reason === 'tp' ? 'TP' : h.reason === 'stop_profit' ? 'TRAIL' : h.reason === 'session_end' ? '21D' : 'SL'} ${pl(h.pl)}</span>`).join('')}</div>` : '') +
+      `<div class="bot-line"><span class="bot-tag">LONG-TERM</span> ${ck ? `Last check ${fmtT(ck.at, false)}: ${esc(ck.why)}` : ci && ci.live ? 'Cloud trader on — the first long-term check runs at the next 4-hour candle close' : 'Runs in the cloud trader — no check seen yet'}</div>`;
   }
   // One line about JARVIS's own trade for today
   function botLine() {
@@ -519,6 +550,8 @@
   const findTrade = (id) => Paper.positions().find((p) => p.id === id) || Paper.orders().find((o) => o.id === id);
   const isPending = (t) => Paper.orders().includes(t);
   $('paper').addEventListener('click', (e) => {
+    const ac = e.target.closest('[data-acct]');
+    if (ac) { Accounts.set(ac.dataset.acct); return; }
     const half = e.target.closest('[data-half]');
     if (half && gold) { const h = Paper.partial(+half.dataset.half, (findTrade(+half.dataset.half) || { units: 0 }).units / 2, gold.price.bid, gold.price.ask); if (h) log('Partial close', `Closed ${h.units} @ ${h.exit.toFixed(2)} <span class="${h.pl >= 0 ? 'up' : 'down'}">${money2(h.pl)}</span>${h.left ? ` — ${h.left} still running` : ''}.`); }
     const c = e.target.closest('[data-close]'), x = e.target.closest('[data-cancel]'), be = e.target.closest('[data-be]'), ed = e.target.closest('[data-edit]'), all = e.target.closest('[data-closeall]');
@@ -570,6 +603,8 @@
     ['tkEntry', 'tkSL', 'tkTP'].forEach((id) => { $(id).value = ''; });
   });
   Paper.onChange(() => renderPaper());
+  PaperTrend.onChange(() => renderPaper());
+  Accounts.onChange(() => renderPaper());
   window.__jarvisGold = () => gold;
   if (typeof TradeCal !== 'undefined') TradeCal.init();
 

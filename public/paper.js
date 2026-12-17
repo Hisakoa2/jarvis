@@ -6,8 +6,9 @@
 //   • a stop or take profit fills at its own price
 //   • when the app was closed, 5-minute candles are replayed to see what got hit
 //     (if a stop and a target were both inside one candle, the stop is assumed — the safe guess)
-const Paper = (() => {
-  const KEY = 'jarvis.paper';
+// v26: one paper account per JARVIS algorithm. makePaper(key) builds an independent account saved
+// under its own key. Paper = the day trader (and your own manual trades); PaperTrend = the long-term one.
+function makePaper(KEY) {
   const fresh = (bal = 100000) => ({ start: bal, balance: bal, positions: [], orders: [], history: [], events: [], lastCheck: Date.now(), nextId: 1 });
   let st = load();
   const listeners = [];
@@ -214,6 +215,24 @@ const Paper = (() => {
     place, closeAll, closeOne, partial, record, adopt, closeAt, patchHistory, modify, cancel, tick, replay, reset, stats, unseen, markSeen, pnlAt, closePx,
     positions: () => st.positions, orders: () => st.orders, history: () => st.history,
     lastCheck: () => st.lastCheck, busy: () => st.positions.length > 0 || st.orders.length > 0,
+    onChange: (f) => listeners.push(f),
+  };
+}
+const Paper = makePaper('jarvis.paper');
+const PaperTrend = makePaper('jarvis.paper.trend');
+// Which account the paper panel and calendar are showing
+const Accounts = (() => {
+  const LIST = [
+    { key: 'day', name: 'DAY · ADAPTS', long: 'JARVIS day trader (learns and adapts)', p: Paper, cloud: false },
+    { key: 'trend', name: 'LONG-TERM', long: 'JARVIS long-term trend trader (3:1 or better, $100 risk)', p: PaperTrend, cloud: true },
+  ];
+  let view = 'day';
+  try { const v = localStorage.getItem('jarvis.paper.view'); if (LIST.some((a) => a.key === v)) view = v; } catch {}
+  const info = () => LIST.find((a) => a.key === view) || LIST[0];
+  const listeners = [];
+  return {
+    LIST, info, cur: () => info().p, view: () => view,
+    set(k) { if (!LIST.some((a) => a.key === k) || k === view) return; view = k; try { localStorage.setItem('jarvis.paper.view', k); } catch {} listeners.forEach((f) => f()); },
     onChange: (f) => listeners.push(f),
   };
 })();

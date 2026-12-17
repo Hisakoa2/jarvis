@@ -180,3 +180,9 @@ dialog.settings::backdrop, dialog::backdrop { background: rgba(0, 0, 0, 0.82) !i
 .cal-cell.today { box-shadow: inset 0 0 0 1.5px rgb(var(--acc)) !important; }
 .cal-dow, .cal-nav { color: rgb(var(--acc)); }
 .cal-kv, .cal-trade { background: rgba(var(--acc), 0.05) !important; border-color: rgba(var(--acc), 0.16); }
+
+/* v26: paper account tabs (day trader / long-term / fib) — paper panel + calendar */
+.acct-tabs { display: flex; gap: 6px; margin: 0 0 10px; overflow-x: auto; scrollbar-width: none; }
+.acct-tabs::-webkit-scrollbar { display: none; }
+.acct-tab { flex: 0 0 auto; font: 600 10.5px/1 'Space Grotesk', Inter, sans-serif; letter-spacing: 0.14em; padding: 7px 11px; border-radius: 999px; color: var(--dim); background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(var(--acc2), 0.25); cursor: pointer; }
+.acct-tab.on { color: #fff; background: rgba(var(--acc2), 0.22); border-color: rgba(var(--acc2), 0.7); }

@@ -56,13 +56,13 @@ const TradeCal = (() => {
     if (h.sl != null) worst = h.side > 0 ? Math.max(worst, h.sl) : Math.min(worst, h.sl);
     if (/^stop/.test(h.reason || '') && h.sl != null) worst = h.side > 0 ? Math.max(worst, h.sl) : Math.min(worst, h.sl);
     if (h.exit != null) { worst = h.side > 0 ? Math.min(worst, h.exit) : Math.max(worst, h.exit); best = h.side > 0 ? Math.max(best, h.exit) : Math.min(best, h.exit); }
-    if (Paper.patchHistory) Paper.patchHistory(h, { worst: r2(worst), best: r2(best), xv: 2 }); else { h.worst = r2(worst); h.best = r2(best); h.xv = 2; }
+    const AP = Accounts.cur(); if (AP.patchHistory) AP.patchHistory(h, { worst: r2(worst), best: r2(best), xv: 2 }); else { h.worst = r2(worst); h.best = r2(best); h.xv = 2; }
     return true;
   }
 
   function byDay() {
     const m = {};
-    for (const h of Paper.history()) { const k = tradeDay(h.closedAt); (m[k] = m[k] || []).push(h); }
+    for (const h of Accounts.cur().history()) { const k = tradeDay(h.closedAt); (m[k] = m[k] || []).push(h); }
     return m;
   }
 
@@ -76,12 +76,12 @@ const TradeCal = (() => {
     for (let d = 1; d <= n; d++) {
       const key = pref + String(d).padStart(2, '0'), list = days[key] || [];
       const v = r2(list.reduce((a, h) => a + h.pl, 0));
-      const open = key === today && Paper.positions().length;
+      const open = key === today && Accounts.cur().positions().length;
       net += v; if (list.length) { if (v > 0) w++; else if (v < 0) l++; }
       cells += `<button type="button" class="cal-cell${list.length ? (v > 0 ? ' win' : v < 0 ? ' loss' : ' flat') : ''}${key === today ? ' today' : ''}" data-day="${key}"${list.length || open ? '' : ' disabled'}><span class="cal-d">${d}</span>${list.length ? `<b>${usdShort(v)}</b><small>${list.length} trade${list.length > 1 ? 's' : ''}</small>` : open ? '<small>open</small>' : ''}</button>`;
     }
     const title = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(first);
-    $('calBody').innerHTML =
+    $('calBody').innerHTML = `<div class="acct-tabs">${Accounts.LIST.map((a) => `<button type="button" class="acct-tab${a.key === Accounts.view() ? ' on' : ''}" data-acct="${a.key}">${a.name}</button>`).join('')}</div>` +
       `<div class="cal-nav"><button type="button" class="ghost-btn" data-nav="-1" aria-label="Previous month">‹</button><b>${title}</b><button type="button" class="ghost-btn" data-nav="1" aria-label="Next month">›</button></div>` +
       `<div class="cal-sum"><span>Month <b class="${net >= 0 ? 'up' : 'down'}">${usd(r2(net))}</b></span><span><b class="up">${w}</b> green day${w === 1 ? '' : 's'}</span><span><b class="down">${l}</b> red day${l === 1 ? '' : 's'}</span></div>` +
       `<div class="cal-grid">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((x) => `<div class="cal-dow">${x}</div>`).join('')}${cells}</div>` +
@@ -98,7 +98,7 @@ const TradeCal = (() => {
 
   function renderDay() {
     const list = (byDay()[dayOpen] || []).slice().sort((a, b) => a.openedAt - b.openedAt);
-    const open = dayOpen === tradeDay(Date.now()) ? Paper.positions() : [];
+    const open = dayOpen === tradeDay(Date.now()) ? Accounts.cur().positions() : [];
     const v = r2(list.reduce((a, h) => a + h.pl, 0));
     const nice = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(dayOpen + 'T12:00:00Z'));
     $('calBody').innerHTML =
@@ -147,6 +147,8 @@ const TradeCal = (() => {
     $('calClose').addEventListener('click', () => d.close());
     d.addEventListener('click', async (e) => {
       if (e.target === d) { d.close(); return; }
+      const ac = e.target.closest('[data-acct]');
+      if (ac) { Accounts.set(ac.dataset.acct); dayOpen = null; tradeOpen = null; render(); return; }
       const nav = e.target.closest('[data-nav]'), day = e.target.closest('[data-day]'), t = e.target.closest('[data-t]'), back = e.target.closest('[data-back]');
       if (nav) { let [y, m] = month; m += +nav.dataset.nav; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } month = [y, m]; render(); }
       else if (day) { dayOpen = day.dataset.day; render(); }

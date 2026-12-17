@@ -51,7 +51,8 @@ async function proxy(kind, query) {
   else if (kind === 'candles') {
     const q = new URLSearchParams();
     for (const k of CANDLE_PARAMS) if (query.has(k)) q.set(k, query.get(k));
-    url = `${OANDA_HOST}/v3/instruments/${INSTRUMENT}/candles?${q}`;
+    const inst = ['XAU_USD', 'EUR_USD'].includes(query.get('instrument')) ? query.get('instrument') : INSTRUMENT; // v26: EUR_USD = dollar check
+    url = `${OANDA_HOST}/v3/instruments/${inst}/candles?${q}`;
   } else return { status: 404, body: { error: 'Unknown endpoint' } };
   const r = await fetch(url, { headers: { Authorization: `Bearer ${API_KEY}`, 'Accept-Datetime-Format': 'RFC3339' }, signal: AbortSignal.timeout(10000) });
   let body = {};

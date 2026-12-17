@@ -67,7 +67,8 @@ const Data = (() => {
       const h = { Authorization: `Bearer ${c.key}`, 'Accept-Datetime-Format': 'RFC3339' };
       if (kind === 'pricing') return getJson(`${host(c.env)}/v3/accounts/${encodeURIComponent(c.account)}/pricing?instruments=${INSTRUMENT}`, h);
       if (kind === 'summary') return getJson(`${host(c.env)}/v3/accounts/${encodeURIComponent(c.account)}/summary`, h);
-      return getJson(`${host(c.env)}/v3/instruments/${INSTRUMENT}/candles?${new URLSearchParams(params)}`, h);
+      const { instrument = INSTRUMENT, ...q } = params || {};
+      return getJson(`${host(c.env)}/v3/instruments/${instrument}/candles?${new URLSearchParams(q)}`, h);
     }
     return getJson(`api/oanda/${kind}?${new URLSearchParams(params || {})}`);
   }
@@ -259,10 +260,13 @@ const Data = (() => {
   }
 
   // v20: candles for the JARVIS MAP chart (bid prices)
-  async function bars(gran = "M15", count = 200) {
+  // v26: optional instrument (EUR_USD for the long-term trader's dollar check); `complete` = the candle has closed
+  async function bars(gran = "M15", count = 200, instrument = INSTRUMENT) {
     if ((await mode()) === "demo") return [];
-    const r = await oanda("candles", { granularity: gran, count, price: "B" });
-    return (r.candles || []).filter((c) => c.bid).map((c) => ({ time: Math.floor(Date.parse(c.time) / 1000), open: +c.bid.o, high: +c.bid.h, low: +c.bid.l, close: +c.bid.c }));
+    const p = { granularity: gran, count, price: "B" };
+    if (instrument !== INSTRUMENT) p.instrument = instrument;
+    const r = await oanda("candles", p);
+    return (r.candles || []).filter((c) => c.bid).map((c) => ({ time: Math.floor(Date.parse(c.time) / 1000), open: +c.bid.o, high: +c.bid.h, low: +c.bid.l, close: +c.bid.c, complete: c.complete !== false }));
   }
   // v24: 15-minute bid/ask candles with tick volume, for the VWAP playbook
   async function bars15(count = 300) {

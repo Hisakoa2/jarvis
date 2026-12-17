@@ -137,7 +137,31 @@ const Life = (() => {
       }
     }
     trimBot(); save();
+    try { syncTrend(d.trend); } catch (e) { console.warn('long-term sync', e); }
     return out;
+  }
+  // v26: mirror the cloud's LONG-TERM trader into its own paper account (PaperTrend). The cloud
+  // manages it (trailing stop included), so the app just copies opens, stop moves and closes.
+  function syncTrend(T) {
+    if (!T || typeof PaperTrend === 'undefined') return;
+    const KEY = 'jarvis.trend.sync';
+    let m; try { m = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { m = {}; }
+    const all = [...(T.history || []).slice().reverse(), ...(T.open ? [T.open] : [])];
+    for (const t of all) {
+      const r = m[t.id];
+      if (r && r.done) continue;
+      if (t.status === 'open') {
+        if (!r) { const pos = PaperTrend.adopt({ side: t.dir, units: t.units, entry: t.entry, sl: t.sl, tp: t.tp, openedAt: t.openedAt, note: t.why, bot: true }); m[t.id] = { id: pos.id }; }
+        else { const p = PaperTrend.positions().find((x) => x.id === r.id); if (p && (p.sl !== t.sl || p.tp !== t.tp)) PaperTrend.modify(p.id, { sl: t.sl, tp: t.tp }); }
+        continue;
+      }
+      const p = r && PaperTrend.positions().find((x) => x.id === r.id);
+      const h = p ? PaperTrend.closeAt(p.id, t.exit, t.reason, t.closedAt, { worst: t.worst, best: t.best })
+        : PaperTrend.record({ side: t.dir, units: t.units, entry: t.entry, exit: t.exit, sl: t.sl, tp: t.tp, reason: t.reason, openedAt: t.openedAt, closedAt: t.closedAt, bot: true, worst: t.worst, best: t.best });
+      if (h) PaperTrend.patchHistory(h, { note: t.why });
+      m[t.id] = { id: h ? h.id : 0, done: true };
+    }
+    try { localStorage.setItem(KEY, JSON.stringify(m)); } catch {}
   }
   // kept for the app's startup call: no more "made-up" catch-up trades — the cloud trader covers phone-off days
   async function botCatchUp(maxRisk) { return cloudSync(maxRisk); }
