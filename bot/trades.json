@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797500024494,
+ "heartbeat": 1797501834747,
  "check": {
   "at": 1797491874082,
   "ok": true,
@@ -828,12 +828,12 @@
   "open": null,
   "history": [],
   "check": {
-   "at": 1797487350100,
+   "at": 1797501834747,
    "ok": false,
-   "why": "pullback only 30% so far — waiting for a deeper one",
+   "why": "in the pullback (0.30) — waiting for a 4-hour candle to close back down",
    "score": 0,
    "dir": -1
   },
-  "lastBar": 1797472800
+  "lastBar": 1797487200
  }
 }
