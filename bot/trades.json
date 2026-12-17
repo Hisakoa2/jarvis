@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797492782026,
+ "heartbeat": 1797494894731,
  "check": {
   "at": 1797491874082,
   "ok": true,
@@ -293,7 +293,7 @@
   },
   "2026-12-17": {
    "id": "2026-12-17-B",
-   "status": "open",
+   "status": "closed",
    "strat": "break1",
    "sess": "asia",
    "dir": 1,
@@ -305,9 +305,21 @@
    "why": "buy: 15m candle closed above VWAP band 1 (3680.34), stop past VWAP 3673.20 · #1 VWAP band-1 breakout, scoring -0.01R a trade",
    "tags": [],
    "openedAt": 1797491874082,
-   "lastCheck": 1797492600000,
-   "worst": 3680.86,
-   "best": 3686.925
+   "lastCheck": 1797494400000,
+   "worst": 3670.785,
+   "best": 3686.925,
+   "exit": 3671.14,
+   "reason": "stop",
+   "closedAt": 1797494700000,
+   "result": -15.21,
+   "lesson": {
+    "win": false,
+    "reasons": [
+     "the band-1 breakout never followed through (fake breakout)",
+     "it never really went our way (entry or direction was off)"
+    ],
+    "pending": true
+   }
   }
  },
  "learn": {
@@ -464,17 +476,6 @@
     "entry": 3672.54,
     "sl": 3694.22,
     "tp": 3621.69
-   },
-   {
-    "day": "2026-12-17",
-    "at": 1797492782026,
-    "strat": "break1",
-    "sess": "asia",
-    "dir": 1,
-    "tags": [],
-    "entry": 3685.43,
-    "sl": 3671.31,
-    "tp": 3713.66
    }
   ],
   "log": [
@@ -535,6 +536,15 @@
     "reasons": [
      "the breakout through band 1 followed through"
     ]
+   },
+   {
+    "at": 1797494894731,
+    "day": "2026-12-17",
+    "win": false,
+    "reasons": [
+     "the band-1 breakout never followed through (fake breakout)",
+     "it never really went our way (entry or direction was off)"
+    ]
    }
   ],
   "seen": {
@@ -543,13 +553,13 @@
   },
   "strats": {
    "break1": {
-    "n": 39.994,
-    "s": -0.343,
+    "n": 40.39,
+    "s": -2.309,
     "w": 28,
-    "l": 43,
+    "l": 45,
     "rw": 4,
-    "rl": 2,
-    "at": 1797458083948
+    "rl": 3,
+    "at": 1797494894731
    },
    "fade3": {
     "n": 12.795,
@@ -615,8 +625,8 @@
     "s": 3.118
    },
    "break1|asia": {
-    "n": 9.146,
-    "s": 10.038
+    "n": 10.764,
+    "s": 7.66
    },
    "fade2|london": {
     "n": 5.707,
@@ -771,7 +781,7 @@
    {
     "day": "2026-12-17",
     "s": {
-     "break1": -0.008,
+     "break1": -0.053,
      "fade3": 0.126,
      "pull": 0.099,
      "fade2": -0.218,
