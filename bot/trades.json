@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797487045700,
+ "heartbeat": 1797487350100,
  "check": {
-  "at": 1797487045700,
+  "at": 1797487350100,
   "ok": false,
   "why": "no VWAP setup on this candle; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
@@ -785,12 +785,12 @@
   "open": null,
   "history": [],
   "check": {
-   "at": 1797487045700,
+   "at": 1797487350100,
    "ok": false,
-   "why": "pullback only 27% so far — waiting for a deeper one",
+   "why": "pullback only 30% so far — waiting for a deeper one",
    "score": 0,
    "dir": -1
   },
-  "lastBar": 1797458400
+  "lastBar": 1797472800
  }
 }
