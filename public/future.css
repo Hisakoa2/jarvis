@@ -21,7 +21,8 @@ body {
 }
 #holo { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
 .scanlines { display: none !important; }
-.topbar, .trade-light, .toasts, .banner, main.grid { position: relative; z-index: 1; }
+.topbar, .trade-light, .banner, main.grid { position: relative; z-index: 1; }
+/* toasts float above the page (hud.css) — never in the page flow, or each alert shoves the dashboard down on phones */
 
 /* ---------- floating glass panels ---------- */
 main.grid { perspective: 1600px; }
