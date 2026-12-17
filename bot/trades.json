@@ -1,11 +1,11 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797547754868,
+ "heartbeat": 1797548962503,
  "check": {
-  "at": 1797491874082,
-  "ok": true,
-  "why": "took the trade"
+  "at": 1797548962503,
+  "ok": false,
+  "why": "outside the trading window (6:15 PM to 4 PM New York)"
  },
  "days": {
   "2026-11-12": {
@@ -757,6 +757,17 @@
      "classic": -0.033,
      "lastcall": -0.036
     }
+   },
+   {
+    "day": "2026-12-18",
+    "s": {
+     "break1": -0.145,
+     "fade3": 0.191,
+     "pull": -0.029,
+     "fade2": -0.164,
+     "classic": -0.033,
+     "lastcall": -0.036
+    }
    }
   ],
   "acted": {
@@ -775,12 +786,12 @@
   "open": null,
   "history": [],
   "check": {
-   "at": 1797530551712,
+   "at": 1797548962503,
    "ok": false,
-   "why": "in the pullback (0.41) — waiting for a 4-hour candle to close back down",
+   "why": "in the pullback (0.44) — waiting for a 4-hour candle to close back down",
    "score": 0,
    "dir": -1
   },
-  "lastBar": 1797516000
+  "lastBar": 1797530400
  }
 }
