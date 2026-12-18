@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797627827552,
+ "heartbeat": 1797630842643,
  "check": {
   "at": 1797578262004,
   "ok": true,
@@ -323,7 +323,7 @@
   },
   "2026-12-18": {
    "id": "2026-12-18-S",
-   "status": "open",
+   "status": "closed",
    "strat": "break1",
    "sess": "asia",
    "dir": -1,
@@ -335,9 +335,20 @@
    "why": "sell: 15m candle closed below VWAP band 1 (3675.94), stop past VWAP 3688.06 · #1 VWAP band-1 breakout, scoring -0.14R a trade",
    "tags": [],
    "openedAt": 1797578262004,
-   "lastCheck": 1797627600000,
+   "lastCheck": 1797630300000,
    "worst": 3675.765,
-   "best": 3627.82
+   "best": 3627.82,
+   "exit": 3657.96,
+   "reason": "session_end",
+   "closedAt": 1797630600000,
+   "result": 8.83,
+   "lesson": {
+    "win": true,
+    "reasons": [
+     "the breakout through band 1 followed through"
+    ],
+    "pending": false
+   }
   }
  },
  "learn": {
@@ -464,187 +475,7 @@
     "at": 1796839664319
    }
   },
-  "shadows": [
-   {
-    "day": "2026-12-18",
-    "at": 1797582790569,
-    "strat": "break1",
-    "sess": "london",
-    "dir": -1,
-    "tags": [],
-    "entry": 3666.15,
-    "sl": 3688.07,
-    "tp": 3622.32
-   },
-   {
-    "day": "2026-12-18",
-    "at": 1797584621468,
-    "strat": "classic",
-    "sess": "london",
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "sess:london",
-     "dir:sell"
-    ],
-    "entry": 3653.38,
-    "sl": 3667.85,
-    "tp": 3621.35
-   },
-   {
-    "day": "2026-12-18",
-    "at": 1797586429717,
-    "strat": "break1",
-    "sess": "london",
-    "dir": -1,
-    "tags": [],
-    "entry": 3648.07,
-    "sl": 3686.08,
-    "tp": 3572.05
-   },
-   {
-    "day": "2026-12-18",
-    "at": 1797590047804,
-    "strat": "break1",
-    "sess": "london",
-    "dir": -1,
-    "tags": [],
-    "entry": 3643.34,
-    "sl": 3684.51,
-    "tp": 3561
-   },
-   {
-    "day": "2026-12-18",
-    "at": 1797593668235,
-    "strat": "break1",
-    "sess": "london",
-    "dir": -1,
-    "tags": [],
-    "entry": 3649.69,
-    "sl": 3683.35,
-    "tp": 3582.36
-   },
-   {
-    "day": "2026-12-18",
-    "at": 1797597286212,
-    "strat": "break1",
-    "sess": "london",
-    "dir": -1,
-    "tags": [],
-    "entry": 3652.63,
-    "sl": 3682,
-    "tp": 3593.87
-   },
-   {
-    "day": "2026-12-18",
-    "at": 1797599094978,
-    "strat": "classic",
-    "sess": "ny_am",
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "sess:ny_am",
-     "dir:sell"
-    ],
-    "entry": 3654.58,
-    "sl": 3667.75,
-    "tp": 3621.31
-   },
-   {
-    "day": "2026-12-18",
-    "at": 1797600908315,
-    "strat": "break1",
-    "sess": "ny_am",
-    "dir": -1,
-    "tags": [],
-    "entry": 3635.96,
-    "sl": 3680.86,
-    "tp": 3546.16
-   },
-   {
-    "day": "2026-12-18",
-    "at": 1797604563950,
-    "strat": "break1",
-    "sess": "ny_am",
-    "dir": -1,
-    "tags": [],
-    "entry": 3634.25,
-    "sl": 3677.69,
-    "tp": 3547.37
-   },
-   {
-    "day": "2026-12-18",
-    "at": 1797608190456,
-    "strat": "break1",
-    "sess": "ny_am",
-    "dir": -1,
-    "tags": [],
-    "entry": 3633.14,
-    "sl": 3673.26,
-    "tp": 3552.89
-   },
-   {
-    "day": "2026-12-18",
-    "at": 1797617237339,
-    "strat": "classic",
-    "sess": "ny_pm",
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "sess:ny_pm",
-     "dir:sell"
-    ],
-    "entry": 3660.2,
-    "sl": 3673.5,
-    "tp": 3631.4
-   },
-   {
-    "day": "2026-12-18",
-    "at": 1797620858001,
-    "strat": "classic",
-    "sess": "ny_pm",
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "sess:ny_pm",
-     "dir:sell"
-    ],
-    "entry": 3654.48,
-    "sl": 3667.89,
-    "tp": 3621.37
-   },
-   {
-    "day": "2026-12-18",
-    "at": 1797624510331,
-    "strat": "classic",
-    "sess": "ny_pm",
-    "dir": -1,
-    "tags": [
-     "bias_with",
-     "h4_agree",
-     "d_agree",
-     "room_tight",
-     "timing_bad",
-     "sess:ny_pm",
-     "dir:sell"
-    ],
-    "entry": 3652.17,
-    "sl": 3663.34,
-    "tp": 3621.33
-   }
-  ],
+  "shadows": [],
   "log": [
    {
     "at": 1795609912487,
@@ -712,6 +543,14 @@
      "the band-1 breakout never followed through (fake breakout)",
      "it never really went our way (entry or direction was off)"
     ]
+   },
+   {
+    "at": 1797630842643,
+    "day": "2026-12-18",
+    "win": true,
+    "reasons": [
+     "the breakout through band 1 followed through"
+    ]
    }
   ],
   "seen": {
@@ -720,13 +559,13 @@
   },
   "strats": {
    "break1": {
-    "n": 41.824,
-    "s": -4.334,
-    "w": 30,
-    "l": 51,
-    "rw": 4,
+    "n": 43.184,
+    "s": -5.43,
+    "w": 32,
+    "l": 58,
+    "rw": 5,
     "rl": 3,
-    "at": 1797606380218
+    "at": 1797630842643
    },
    "fade3": {
     "n": 14.983,
@@ -756,13 +595,13 @@
     "at": 1797605171698
    },
    "classic": {
-    "n": 41.988,
-    "s": 1.699,
-    "w": 24,
-    "l": 58,
+    "n": 42.758,
+    "s": 0.576,
+    "w": 25,
+    "l": 62,
     "rw": 0,
     "rl": 0,
-    "at": 1797617237339
+    "at": 1797630842643
    },
    "lastcall": {
     "n": 8,
@@ -792,28 +631,28 @@
     "s": -1.005
    },
    "break1|asia": {
-    "n": 11.549,
-    "s": 9.507
+    "n": 12.318,
+    "s": 9.7
    },
    "fade2|london": {
     "n": 6.593,
     "s": -3.825
    },
    "break1|london": {
-    "n": 21.021,
-    "s": -4.744
+    "n": 23.806,
+    "s": -4.875
    },
    "classic|ny_am": {
-    "n": 12.318,
-    "s": -3.812
+    "n": 13.072,
+    "s": -3.954
    },
    "classic|ny_pm": {
-    "n": 11.549,
-    "s": -7.485
+    "n": 13.811,
+    "s": -7.538
    },
    "break1|ny_am": {
-    "n": 13.811,
-    "s": -3.957
+    "n": 15.939,
+    "s": -5.314
    },
    "fade3|ny_am": {
     "n": 1.98,
@@ -844,8 +683,8 @@
     "s": 0.056
    },
    "classic|london": {
-    "n": 13.811,
-    "s": 1.56
+    "n": 14.535,
+    "s": 1.247
    },
    "fade3|london": {
     "n": 2.94,
@@ -959,11 +798,11 @@
    {
     "day": "2026-12-18",
     "s": {
-     "break1": -0.097,
+     "break1": -0.118,
      "fade3": 0.191,
      "pull": -0.057,
      "fade2": -0.16,
-     "classic": 0.038,
+     "classic": 0.013,
      "lastcall": -0.036
     }
    }
@@ -1033,7 +872,7 @@
     }
    ],
    "openedAt": 1797573728409,
-   "lastCheck": 1797627600000,
+   "lastCheck": 1797630600000,
    "worst": 3678.09,
    "best": 3627.82
   },
