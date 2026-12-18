@@ -1,7 +1,7 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797586429717,
+ "heartbeat": 1797588237443,
  "check": {
   "at": 1797578262004,
   "ok": true,
@@ -335,9 +335,9 @@
    "why": "sell: 15m candle closed below VWAP band 1 (3675.94), stop past VWAP 3688.06 · #1 VWAP band-1 breakout, scoring -0.14R a trade",
    "tags": [],
    "openedAt": 1797578262004,
-   "lastCheck": 1797586200000,
+   "lastCheck": 1797588000000,
    "worst": 3675.765,
-   "best": 3648.1
+   "best": 3647.905
   }
  },
  "learn": {
@@ -603,6 +603,24 @@
     "entry": 3648.07,
     "sl": 3686.08,
     "tp": 3572.05
+   },
+   {
+    "day": "2026-12-18",
+    "at": 1797588237443,
+    "strat": "classic",
+    "sess": "london",
+    "dir": -1,
+    "tags": [
+     "bias_with",
+     "h4_agree",
+     "d_agree",
+     "room_some",
+     "sess:london",
+     "dir:sell"
+    ],
+    "entry": 3648.81,
+    "sl": 3663.45,
+    "tp": 3611.38
    }
   ],
   "log": [
@@ -929,7 +947,7 @@
    }
   ],
   "acted": {
-   "classic_shadow": 499329,
+   "classic_shadow": 499330,
    "fade2": 1797568200000,
    "pull": 1797554700000,
    "break1": 1797585300000,
@@ -992,9 +1010,9 @@
     }
    ],
    "openedAt": 1797573728409,
-   "lastCheck": 1797586200000,
+   "lastCheck": 1797588000000,
    "worst": 3678.09,
-   "best": 3648.1
+   "best": 3647.905
   },
   "history": [],
   "check": {
