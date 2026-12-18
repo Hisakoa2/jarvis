@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797573425184,
+ "heartbeat": 1797573728409,
  "check": {
-  "at": 1797573425184,
+  "at": 1797573728409,
   "ok": false,
   "why": "no VWAP setup on this candle; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
@@ -491,6 +491,24 @@
     "entry": 3668.73,
     "sl": 3685.96,
     "tp": 3631.51
+   },
+   {
+    "day": "2026-12-18",
+    "at": 1797573728409,
+    "strat": "classic",
+    "sess": "asia",
+    "dir": -1,
+    "tags": [
+     "bias_with",
+     "h4_agree",
+     "d_agree",
+     "room_tight",
+     "sess:asia",
+     "dir:sell"
+    ],
+    "entry": 3670.14,
+    "sl": 3683.69,
+    "tp": 3641.48
    }
   ],
   "log": [
@@ -817,7 +835,7 @@
    }
   ],
   "acted": {
-   "classic_shadow": 499325,
+   "classic_shadow": 499326,
    "fade2": 1797568200000,
    "pull": 1797554700000,
    "break1": 1797534000000,
@@ -829,15 +847,67 @@
   "forming": 3
  },
  "trend": {
-  "open": null,
+  "open": {
+   "id": "LT-2026-12-18-S",
+   "status": "open",
+   "dir": -1,
+   "entry": 3670.14,
+   "sl": 3729.51,
+   "sl0": 3729.51,
+   "tp": 3450,
+   "risk0": 59.37,
+   "rr": 3.71,
+   "units": 1,
+   "score": 9.3,
+   "why": "long-term sell, score 9.3/10: daily downtrend: price below the 50 and 200 EMA; daily lower highs and lower lows; 4-hour trend agrees",
+   "parts": [
+    {
+     "pts": 1.5,
+     "max": 1.5,
+     "txt": "daily downtrend: price below the 50 and 200 EMA"
+    },
+    {
+     "pts": 2,
+     "max": 2,
+     "txt": "daily lower highs and lower lows"
+    },
+    {
+     "pts": 1.5,
+     "max": 1.5,
+     "txt": "4-hour trend agrees"
+    },
+    {
+     "pts": 0.75,
+     "max": 1.5,
+     "txt": "pullback to 0.439 of the last leg"
+    },
+    {
+     "pts": 1,
+     "max": 1,
+     "txt": "strong 4-hour turn candle"
+    },
+    {
+     "pts": 1.5,
+     "max": 1.5,
+     "txt": "dollar strengthening (EUR/USD falling)"
+    },
+    {
+     "pts": 1,
+     "max": 1,
+     "txt": "no big US news in the next 12 hours"
+    }
+   ],
+   "openedAt": 1797573728409,
+   "lastCheck": 1797573728409
+  },
   "history": [],
   "check": {
-   "at": 1797559230132,
-   "ok": false,
-   "why": "in the pullback (0.44) — waiting for a 4-hour candle to close back down",
-   "score": 0,
+   "at": 1797573728409,
+   "ok": true,
+   "why": "long-term sell, score 9.3/10: daily downtrend: price below the 50 and 200 EMA; daily lower highs and lower lows; 4-hour trend agrees",
+   "score": 9.3,
    "dir": -1
   },
-  "lastBar": 1797544800
+  "lastBar": 1797559200
  }
 }
