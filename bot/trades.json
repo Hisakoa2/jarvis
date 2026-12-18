@@ -1,9 +1,9 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797553184261,
+ "heartbeat": 1797554993847,
  "check": {
-  "at": 1797553184261,
+  "at": 1797554993847,
   "ok": false,
   "why": "band-2 reversal fired but isn't leading yet; leader: VWAP band-1 breakout. Any setup counts after 1:30 PM"
  },
@@ -457,6 +457,17 @@
     "entry": 3686.44,
     "sl": 3697.25,
     "tp": 3664.81
+   },
+   {
+    "day": "2026-12-18",
+    "at": 1797554993847,
+    "strat": "fade2",
+    "sess": "asia",
+    "dir": 1,
+    "tags": [],
+    "entry": 3693.28,
+    "sl": 3684.36,
+    "tp": 3711.1
    }
   ],
   "log": [
@@ -784,7 +795,7 @@
   ],
   "acted": {
    "classic_shadow": 499298,
-   "fade2": 1797552000000,
+   "fade2": 1797553800000,
    "pull": 1797524100000,
    "break1": 1797534000000,
    "fade3": 1797537600000
@@ -792,7 +803,7 @@
  },
  "alerts": {
   "day": "2026-12-18",
-  "forming": 1
+  "forming": 2
  },
  "trend": {
   "open": null,
