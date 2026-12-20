@@ -1,11 +1,12 @@
 {
  "v": 1,
  "enabled": true,
- "heartbeat": 1797641099802,
+ "heartbeat": 1797734524218,
  "check": {
-  "at": 1797578262004,
-  "ok": true,
-  "why": "took the trade"
+  "at": 1797734524218,
+  "ok": false,
+  "why": "could not reach OANDA",
+  "err": "Insufficient authorization to perform request. — check the API key, and that Practice/Live matches the account"
  },
  "days": {
   "2026-11-12": {
